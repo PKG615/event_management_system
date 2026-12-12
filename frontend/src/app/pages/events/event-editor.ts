@@ -339,142 +339,155 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
             </section>
 
             <!-- Schedule & Venue -->
-           
-<section class="w-full min-w-0 space-y-5 sm:space-y-6 lg:space-y-7">
 
-  <!-- SECTION HEADER -->
-  <div
-    class="group flex min-w-0 items-start gap-3 sm:gap-4
+            <section class="w-full min-w-0 space-y-5 sm:space-y-6 lg:space-y-7">
+              <!-- SECTION HEADER -->
+              <div
+                class="group flex min-w-0 items-start gap-3 sm:gap-4
            border-b border-slate-100 pb-4 sm:pb-5
            transition-colors duration-300 hover:border-violet-100"
-  >
-    <div
-      class="flex h-10 w-10 shrink-0 items-center justify-center
+              >
+                <div
+                  class="flex h-10 w-10 shrink-0 items-center justify-center
              rounded-xl bg-violet-50 text-violet-600
              ring-1 ring-violet-100
              transition-all duration-300 ease-out
              group-hover:scale-110 group-hover:rotate-3
              group-hover:bg-violet-100 group-hover:shadow-md
              sm:h-12 sm:w-12 sm:rounded-2xl"
-    >
-      <mat-icon class="!text-xl sm:!text-2xl">calendar_month</mat-icon>
-    </div>
+                >
+                  <mat-icon class="!text-xl sm:!text-2xl"
+                    >calendar_month</mat-icon
+                  >
+                </div>
 
-    <div class="min-w-0 flex-1">
-      <h3
-        class="text-base font-bold leading-snug text-slate-900
+                <div class="min-w-0 flex-1">
+                  <h3
+                    class="text-base font-bold leading-snug text-slate-900
                transition-colors duration-200 group-hover:text-violet-700
                sm:text-lg lg:text-xl"
-      >
-        Schedule & Venue
-      </h3>
+                  >
+                    Schedule & Venue
+                  </h3>
 
-      <p class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
-        Set the event date, timing, mode, and location.
-      </p>
-    </div>
-  </div>
+                  <p
+                    class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm"
+                  >
+                    Set the event date, timing, mode, and location.
+                  </p>
+                </div>
+              </div>
 
-  <!-- DATE AND TIME -->
-  <div class="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 lg:gap-6">
+              <!-- DATE AND TIME -->
+              <div
+                class="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 lg:gap-6"
+              >
+                <!-- EVENT DATE -->
+                <div class="min-w-0">
+                  <label
+                    for="ev-date"
+                    class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                  >
+                    Event Date <span class="text-rose-500">*</span>
+                  </label>
 
-    <!-- EVENT DATE -->
-    <div class="min-w-0">
-      <label
-        for="ev-date"
-        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
-      >
-        Event Date <span class="text-rose-500">*</span>
-      </label>
-
-      <input
-        id="ev-date"
-        type="date"
-        formControlName="eventDate"
-        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+                  <input
+                    id="ev-date"
+                    type="date"
+                    formControlName="eventDate"
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
                border border-slate-200 bg-white px-3.5 py-3
                text-sm text-slate-900 outline-none
                transition-all duration-200 ease-out
                hover:border-violet-300
                focus:border-violet-500 focus:ring-4
                focus:ring-violet-500/10 sm:px-4"
-      />
-    </div>
+                  />
+                </div>
 
-    <!-- START TIME -->
-    <div class="min-w-0">
-      <label
-        for="ev-start"
-        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
-      >
-        Start Time <span class="text-rose-500">*</span>
-      </label>
+                <!-- START TIME -->
+                <div class="min-w-0">
+                  <label
+                    for="ev-start"
+                    class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                  >
+                    Start Time <span class="text-rose-500">*</span>
+                  </label>
 
-      <input
-        id="ev-start"
-        type="time"
-        formControlName="startTime"
-        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+                  <input
+                    id="ev-start"
+                    type="time"
+                    formControlName="startTime"
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
                border border-slate-200 bg-white px-3.5 py-3
                text-sm text-slate-900 outline-none
                transition-all duration-200 ease-out
                hover:border-violet-300
                focus:border-violet-500 focus:ring-4
                focus:ring-violet-500/10 sm:px-4"
-      />
-    </div>
+                  />
+                </div>
 
-    <!-- END TIME -->
-    <div class="min-w-0 sm:col-span-2 xl:col-span-1">
-      <label
-        for="ev-end"
-        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
-      >
-        End Time <span class="text-rose-500">*</span>
-      </label>
+                <!-- END TIME -->
+                <div class="min-w-0 sm:col-span-2 xl:col-span-1">
+                  <label
+                    for="ev-end"
+                    class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                  >
+                    End Time <span class="text-rose-500">*</span>
+                  </label>
 
-      <input
-        id="ev-end"
-        type="time"
-        formControlName="endTime"
-        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+                  <input
+                    id="ev-end"
+                    type="time"
+                    formControlName="endTime"
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
                border border-slate-200 bg-white px-3.5 py-3
                text-sm text-slate-900 outline-none
                transition-all duration-200 ease-out
                hover:border-violet-300
                focus:border-violet-500 focus:ring-4
                focus:ring-violet-500/10 sm:px-4"
-      />
-    </div>
-  </div>
+                  />
+                </div>
+              </div>
 
-  <!-- EVENT MODE AND VENUE -->
-  <div class="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+              <!-- EVENT MODE AND VENUE -->
+              <div
+                class="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6"
+              >
+                <!-- EVENT MODE -->
+                <div class="min-w-0">
+                  <label
+                    class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                  >
+                    Event Mode <span class="text-rose-500">*</span>
+                  </label>
 
-    <!-- EVENT MODE -->
-    <div class="min-w-0">
-      <label
-        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
-      >
-        Event Mode <span class="text-rose-500">*</span>
-      </label>
-
-      <div
-        class="grid grid-cols-2 gap-2 rounded-xl border border-slate-200
+                  <div
+                    class="grid grid-cols-2 gap-2 rounded-xl border border-slate-200
                bg-slate-100/80 p-1.5"
-      >
-        <!-- OFFLINE -->
-        <button
-          type="button"
-          (click)="form.controls.mode.setValue('offline')"
-          [attr.aria-pressed]="form.controls.mode.value === 'offline'"
-          [class.bg-white]="form.controls.mode.value === 'offline'"
-          [class.text-violet-700]="form.controls.mode.value === 'offline'"
-          [class.shadow-sm]="form.controls.mode.value === 'offline'"
-          [class.ring-1]="form.controls.mode.value === 'offline'"
-          [class.ring-violet-100]="form.controls.mode.value === 'offline'"
-          [class.text-slate-600]="form.controls.mode.value !== 'offline'"
-          class="flex min-h-12 min-w-0 w-full items-center justify-center
+                  >
+                    <!-- OFFLINE -->
+                    <button
+                      type="button"
+                      (click)="form.controls.mode.setValue('offline')"
+                      [attr.aria-pressed]="
+                        form.controls.mode.value === 'offline'
+                      "
+                      [class.bg-white]="form.controls.mode.value === 'offline'"
+                      [class.text-violet-700]="
+                        form.controls.mode.value === 'offline'
+                      "
+                      [class.shadow-sm]="form.controls.mode.value === 'offline'"
+                      [class.ring-1]="form.controls.mode.value === 'offline'"
+                      [class.ring-violet-100]="
+                        form.controls.mode.value === 'offline'
+                      "
+                      [class.text-slate-600]="
+                        form.controls.mode.value !== 'offline'
+                      "
+                      class="flex min-h-12 min-w-0 w-full items-center justify-center
                  gap-1.5 rounded-lg px-2 py-3 text-xs font-semibold
                  transition-all duration-200 ease-out
                  hover:bg-white hover:text-violet-700
@@ -482,23 +495,33 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
                  focus-visible:outline-none focus-visible:ring-2
                  focus-visible:ring-violet-500 focus-visible:ring-offset-2
                  sm:text-sm"
-        >
-          <mat-icon class="!h-5 !w-5 !text-lg">location_on</mat-icon>
-          <span>Offline</span>
-        </button>
+                    >
+                      <mat-icon class="!h-5 !w-5 !text-lg"
+                        >location_on</mat-icon
+                      >
+                      <span>Offline</span>
+                    </button>
 
-        <!-- ONLINE -->
-        <button
-          type="button"
-          (click)="form.controls.mode.setValue('online')"
-          [attr.aria-pressed]="form.controls.mode.value === 'online'"
-          [class.bg-white]="form.controls.mode.value === 'online'"
-          [class.text-violet-700]="form.controls.mode.value === 'online'"
-          [class.shadow-sm]="form.controls.mode.value === 'online'"
-          [class.ring-1]="form.controls.mode.value === 'online'"
-          [class.ring-violet-100]="form.controls.mode.value === 'online'"
-          [class.text-slate-600]="form.controls.mode.value !== 'online'"
-          class="flex min-h-12 min-w-0 w-full items-center justify-center
+                    <!-- ONLINE -->
+                    <button
+                      type="button"
+                      (click)="form.controls.mode.setValue('online')"
+                      [attr.aria-pressed]="
+                        form.controls.mode.value === 'online'
+                      "
+                      [class.bg-white]="form.controls.mode.value === 'online'"
+                      [class.text-violet-700]="
+                        form.controls.mode.value === 'online'
+                      "
+                      [class.shadow-sm]="form.controls.mode.value === 'online'"
+                      [class.ring-1]="form.controls.mode.value === 'online'"
+                      [class.ring-violet-100]="
+                        form.controls.mode.value === 'online'
+                      "
+                      [class.text-slate-600]="
+                        form.controls.mode.value !== 'online'
+                      "
+                      class="flex min-h-12 min-w-0 w-full items-center justify-center
                  gap-1.5 rounded-lg px-2 py-3 text-xs font-semibold
                  transition-all duration-200 ease-out
                  hover:bg-white hover:text-violet-700
@@ -506,145 +529,141 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
                  focus-visible:outline-none focus-visible:ring-2
                  focus-visible:ring-violet-500 focus-visible:ring-offset-2
                  sm:text-sm"
-        >
-          <mat-icon class="!h-5 !w-5 !text-lg">videocam</mat-icon>
-          <span>Online</span>
-        </button>
-      </div>
-    </div>
+                    >
+                      <mat-icon class="!h-5 !w-5 !text-lg">videocam</mat-icon>
+                      <span>Online</span>
+                    </button>
+                  </div>
+                </div>
 
-    <!-- VENUE / LOCATION -->
-    <div class="min-w-0 lg:col-span-2">
-      <label
-        for="ev-venue"
-        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
-      >
-        {{
-          form.controls.mode.value === "online"
-            ? "Online Platform / Stream Details"
-            : "Venue / Street Address"
-        }}
-        <span class="text-rose-500">*</span>
-      </label>
+                <!-- VENUE / LOCATION -->
+                <div class="min-w-0 lg:col-span-2">
+                  <label
+                    for="ev-venue"
+                    class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                  >
+                    {{
+                      form.controls.mode.value === "online"
+                        ? "Online Platform / Stream Details"
+                        : "Venue / Street Address"
+                    }}
+                    <span class="text-rose-500">*</span>
+                  </label>
 
-      <input
-        id="ev-venue"
-        type="text"
-        formControlName="venueOrLocation"
-        [placeholder]="
-          form.controls.mode.value === 'online'
-            ? 'e.g. Live Video Room (Link shared on confirmation)'
-            : 'e.g. Civic Atrium Hall, 420 Market Street'
-        "
-        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+                  <input
+                    id="ev-venue"
+                    type="text"
+                    formControlName="venueOrLocation"
+                    [placeholder]="
+                      form.controls.mode.value === 'online'
+                        ? 'e.g. Live Video Room (Link shared on confirmation)'
+                        : 'e.g. Civic Atrium Hall, 420 Market Street'
+                    "
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
                border border-slate-200 bg-white px-3.5 py-3
                text-sm text-slate-900 placeholder:text-slate-400
                outline-none transition-all duration-200 ease-out
                hover:border-violet-300
                focus:border-violet-500 focus:ring-4
                focus:ring-violet-500/10 sm:px-4"
-      />
-    </div>
-  </div>
-
-</section>
-
+                  />
+                </div>
+              </div>
+            </section>
 
             <!-- Organizer Information -->
-            
-<section class="w-full min-w-0 space-y-5 sm:space-y-6 lg:space-y-7">
 
-  <!-- SECTION HEADER -->
-  <div
-    class="group flex min-w-0 items-start gap-3 sm:gap-4
+            <section class="w-full min-w-0 space-y-5 sm:space-y-6 lg:space-y-7">
+              <!-- SECTION HEADER -->
+              <div
+                class="group flex min-w-0 items-start gap-3 sm:gap-4
            border-b border-slate-100 pb-4 sm:pb-5
            transition-colors duration-300 hover:border-violet-100"
-  >
-    <div
-      class="flex h-10 w-10 shrink-0 items-center justify-center
+              >
+                <div
+                  class="flex h-10 w-10 shrink-0 items-center justify-center
              rounded-xl bg-violet-50 text-violet-600
              ring-1 ring-violet-100
              transition-all duration-300 ease-out
              group-hover:scale-110 group-hover:rotate-3
              group-hover:bg-violet-100 group-hover:shadow-md
              sm:h-12 sm:w-12 sm:rounded-2xl"
-    >
-      <mat-icon class="!text-xl sm:!text-2xl">groups</mat-icon>
-    </div>
+                >
+                  <mat-icon class="!text-xl sm:!text-2xl">groups</mat-icon>
+                </div>
 
-    <div class="min-w-0 flex-1">
-      <h3
-        class="text-base font-bold leading-snug text-slate-900
+                <div class="min-w-0 flex-1">
+                  <h3
+                    class="text-base font-bold leading-snug text-slate-900
                transition-colors duration-200
                group-hover:text-violet-700
                sm:text-lg lg:text-xl"
-      >
-        Organizer & Contact Information
-      </h3>
+                  >
+                    Organizer & Contact Information
+                  </h3>
 
-      <p class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
-        Provide organizer and attendee contact details.
-      </p>
-    </div>
-  </div>
+                  <p
+                    class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm"
+                  >
+                    Provide organizer and attendee contact details.
+                  </p>
+                </div>
+              </div>
 
-  <!-- FORM FIELDS -->
-  <div
-    class="grid min-w-0 grid-cols-1 items-start
+              <!-- FORM FIELDS -->
+              <div
+                class="grid min-w-0 grid-cols-1 items-start
            gap-5 sm:grid-cols-2 sm:gap-5 lg:gap-6"
-  >
+              >
+                <!-- ORGANIZER DETAILS -->
+                <div class="flex min-w-0 flex-col">
+                  <label
+                    for="ev-org-det"
+                    class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                  >
+                    Organizer Details <span class="text-rose-500">*</span>
+                  </label>
 
-    <!-- ORGANIZER DETAILS -->
-    <div class="flex min-w-0 flex-col">
-      <label
-        for="ev-org-det"
-        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
-      >
-        Organizer Details <span class="text-rose-500">*</span>
-      </label>
-
-      <input
-        id="ev-org-det"
-        type="text"
-        formControlName="organizerDetails"
-        placeholder="Host department, committee, or organizer name"
-        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+                  <input
+                    id="ev-org-det"
+                    type="text"
+                    formControlName="organizerDetails"
+                    placeholder="Host department, committee, or organizer name"
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
                border border-slate-200 bg-white px-3.5 py-3
                text-sm text-slate-900 placeholder:text-slate-400
                outline-none transition-all duration-200 ease-out
                hover:border-violet-300
                focus:border-violet-500 focus:ring-4
                focus:ring-violet-500/10 sm:px-4"
-      />
-    </div>
+                  />
+                </div>
 
-    <!-- CONTACT INFORMATION -->
-    <div class="flex min-w-0 flex-col">
-      <label
-        for="ev-contact"
-        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
-      >
-        Contact Information <span class="text-rose-500">*</span>
-      </label>
+                <!-- CONTACT INFORMATION -->
+                <div class="flex min-w-0 flex-col">
+                  <label
+                    for="ev-contact"
+                    class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+                  >
+                    Contact Information <span class="text-rose-500">*</span>
+                  </label>
 
-      <input
-        id="ev-contact"
-        type="text"
-        formControlName="contactInformation"
-        placeholder="events@organization.org or phone number"
-        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+                  <input
+                    id="ev-contact"
+                    type="text"
+                    formControlName="contactInformation"
+                    placeholder="events@organization.org or phone number"
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
                border border-slate-200 bg-white px-3.5 py-3
                text-sm text-slate-900 placeholder:text-slate-400
                outline-none transition-all duration-200 ease-out
                hover:border-violet-300
                focus:border-violet-500 focus:ring-4
                focus:ring-violet-500/10 sm:px-4"
-      />
-    </div>
-
-  </div>
-</section>
-
+                  />
+                </div>
+              </div>
+            </section>
 
             <!-- Event Media -->
             <section class="space-y-4 sm:space-y-5">

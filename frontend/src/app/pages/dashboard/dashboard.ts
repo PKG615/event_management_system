@@ -195,7 +195,7 @@ import type {
       }
 
       <!-- DASHBOARD SUMMARY -->
-   
+      <!-- SECTION -->
 
       <section
         class="mb-6 w-full min-w-0 space-y-5 motion-safe:animate-[fadeInUp_0.6s_ease-out_both] sm:mb-8 sm:space-y-6"
