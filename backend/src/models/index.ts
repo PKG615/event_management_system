@@ -11,3 +11,4 @@ export * from './admin.js';
 export * from './upload.js';
 export * from './contactMessage.js';
 export * from './eventReport.js';
+export * from './otpChallenge.js';

@@ -36,7 +36,7 @@ before(async () => {
   await connect(server.getUri('api'));
   for (const m of Object.values(mongoose.models)) await m.init();
   uploadDir = await mkdtemp(path.join(tmpdir(), 'up-'));
-  const config = loadConfig({ JWT_SECRET: 'x'.repeat(40), UPLOAD_DIR: uploadDir, RATE_LIMIT: 'off' });
+  const config = loadConfig({ JWT_SECRET: 'x'.repeat(40), UPLOAD_DIR: uploadDir, RATE_LIMIT: 'off', EMAIL_OTP_ENABLED: 'false' });
   app = createApp({ config, sendMail, storage: createLocalStorage(uploadDir) });
 });
 after(async () => { await disconnect(); await server.stop(); await rm(uploadDir, { recursive: true, force: true }); });
@@ -390,7 +390,7 @@ test('availability reasons, filtered export and registrations over time', async 
 test('token lifetime is configurable and validated', async () => {
   assert.throws(() => loadConfig({ JWT_SECRET: 'x'.repeat(40), TOKEN_TTL: 'forever' }), /TOKEN_TTL/);
   assert.throws(() => loadConfig({ JWT_SECRET: 'short' }), /JWT_SECRET/);
-  const short = createApp({ config: loadConfig({ JWT_SECRET: 'x'.repeat(40), UPLOAD_DIR: uploadDir, RATE_LIMIT: 'off', TOKEN_TTL: '1s' }), sendMail, storage: createLocalStorage(uploadDir) });
+  const short = createApp({ config: loadConfig({ JWT_SECRET: 'x'.repeat(40), UPLOAD_DIR: uploadDir, RATE_LIMIT: 'off', EMAIL_OTP_ENABLED: 'false', TOKEN_TTL: '1s' }), sendMail, storage: createLocalStorage(uploadDir) });
   const res = await request(short).post('/api/v1/auth/signup').send({ name: 'T', email: `ttl${++n}@example.com`, password: 'password123' }).expect(201);
   const auth = { Authorization: `Bearer ${res.body.token}` };
   await request(short).get('/api/v1/auth/me').set(auth).expect(200);

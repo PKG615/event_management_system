@@ -17,6 +17,7 @@ Errors always look like `{ "error": { "code", "message", "details?" } }`, with n
 | UPLOAD_FAILED | 502 |
 
 **Auth** (`Authorization: Bearer <token>`): `POST /auth/signup`, `/auth/login`, `/auth/logout` (revokes all tokens), `GET /auth/me`.
+OTP verification (no token needed): `POST /auth/otp/verify` `{ email, channel: "email"|"phone", code }`, `POST /auth/otp/resend` `{ email, channel }`. With OTP on, `signup` returns `{ verificationRequired: true, email, channels, resendAfterSeconds }` and no token; `login` of an unverified account answers `403 NOT_VERIFIED` with the same data in `error.details`. See AUTH_SECURITY_README.md.
 Signup takes name, email, phone, password, description; the logo is uploaded afterwards (`POST /uploads`) and set with `PATCH /organizations/me`.
 
 **Organization**: `GET|PATCH /organizations/me`, `POST /uploads` (PNG, JPEG or WebP, up to 2 MB, type checked from file bytes, random filenames)

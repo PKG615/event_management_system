@@ -35,8 +35,29 @@ export interface Organization {
   logoUrl: string;
   description: string;
   status: OrganizationStatus;
+  /** false while the signup OTP is still pending; missing on accounts created before OTP existed. */
+  emailVerified?: boolean;
+  phoneVerified?: boolean;
   createdAt: string;
   updatedAt: string;
+}
+
+export type OtpChannel = 'email' | 'phone';
+
+/** One verification step the account still needs (or has finished). `sentTo` is masked, e.g. a***@mail.com. */
+export interface OtpChannelState {
+  channel: OtpChannel;
+  sentTo: string;
+  verified: boolean;
+}
+
+/** What the verify page needs after signup, or after a login that was stopped because the account is unverified. */
+export interface PendingVerification {
+  email: string;
+  channels: OtpChannelState[];
+  resendAfterSeconds: number;
+  /** "console" = the server has no SMTP settings, so the code is only printed in the backend terminal. */
+  emailDelivery?: "smtp" | "console";
 }
 
 export interface EventRecord {
@@ -277,6 +298,7 @@ export interface RegistrationConfirmation {
   registeredAt: string;
   emailDeliveryStatus: string;
   qrCodeDataUrl: string;
+  ticketUrl: string;
   answers: RegistrationAnswerRecord[];
 }
 

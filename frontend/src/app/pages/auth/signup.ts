@@ -407,8 +407,9 @@ export class Signup {
     try {
       const values = this.form.getRawValue();
       const { logoUrl: _previewOnly, ...signupValues } = values;
-      await this.auth.signup(signupValues, this.selectedLogoFile());
-      await this.router.navigate(['/dashboard']);
+      const result = await this.auth.signup(signupValues, this.selectedLogoFile());
+      // With OTP verification on, the account is not signed in yet: go and enter the code that was e-mailed.
+      await this.router.navigate([result.verificationRequired ? '/verify' : '/dashboard']);
     } catch (err) {
       this.errorMessage.set(extractApiErrorMessage(err, 'Unable to register organization.'));
     } finally {

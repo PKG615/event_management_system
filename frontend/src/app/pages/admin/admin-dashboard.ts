@@ -746,6 +746,9 @@ import type {
                     </td>
                     <td class="px-5 py-4 text-xs text-[#64748B] tabular-nums">
                       {{ org.phone }}
+                      @if (org.emailVerified === false) {
+                        <span class="ml-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">Email not verified</span>
+                      }
                     </td>
                     <td
                       class="px-5 py-4 font-medium text-[#334155] tabular-nums"
@@ -779,6 +782,18 @@ import type {
                       }
                     </td>
                     <td class="px-5 py-4 text-right">
+                      <div class="mb-2 flex flex-wrap justify-end gap-2">
+                        <button type="button" (click)="openOrg(org.id)" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#334155] transition hover:bg-[#F8FAFC]">
+                          <mat-icon class="text-sm">badge</mat-icon>
+                          View / Edit
+                        </button>
+                        @if (org.status === "active") {
+                          <button type="button" (click)="manageOrg(org.id, '/dashboard')" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#334155] transition hover:bg-[#F8FAFC]">
+                            <mat-icon class="text-sm">manage_accounts</mat-icon>
+                            Manage
+                          </button>
+                        }
+                      </div>
                       @if (org.status === "active") {
                         <button
                           type="button"
@@ -925,6 +940,20 @@ import type {
                       }
                     </td>
                     <td class="px-5 py-4 text-right">
+                      <div class="mb-2 flex flex-wrap justify-end gap-2">
+                        @if (ev.publicationStatus === "published") {
+                          <a [routerLink]="['/event', ev.slug]" target="_blank" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#334155] transition hover:bg-[#F8FAFC]">
+                            <mat-icon class="text-sm">public</mat-icon>
+                            Public page
+                          </a>
+                        }
+                        @if (ev.organizationStatus === "active") {
+                          <button type="button" (click)="manageOrg(ev.organizationId, '/events/' + ev.id + '/manage')" class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-xs font-semibold text-[#334155] transition hover:bg-[#F8FAFC]">
+                            <mat-icon class="text-sm">edit</mat-icon>
+                            Edit event
+                          </button>
+                        }
+                      </div>
                       @if (ev.publicationStatus === "taken_down") {
                         <button
                           type="button"
@@ -970,6 +999,78 @@ import type {
           <p class="text-xs text-[#94A3B8]">Secure platform management</p>
         </footer>
       </main>
+
+      <!-- ORGANIZATION PROFILE (admin can view and change everything) -->
+      @if (orgDetail(); as detail) {
+        <div class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-950/50 p-4 sm:p-8" role="dialog" aria-modal="true">
+          <div class="w-full max-w-2xl rounded-2xl bg-white p-5 shadow-2xl sm:p-7">
+            <div class="mb-5 flex items-start justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-[#0F172A]">Organization profile</h2>
+                <p class="text-xs text-[#64748B]">Registered {{ detail.organization.createdAt | date: 'mediumDate' }}</p>
+              </div>
+              <button type="button" (click)="closeOrg()" aria-label="Close" class="rounded-lg p-1 text-[#64748B] hover:bg-[#F1F5F9]">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <label class="text-xs font-semibold text-[#334155]">Name
+                <input class="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm font-normal" [value]="orgDraft().name" (input)="setOrgDraft('name', $event)" />
+              </label>
+              <label class="text-xs font-semibold text-[#334155]">Email
+                <input type="email" class="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm font-normal" [value]="orgDraft().email" (input)="setOrgDraft('email', $event)" />
+              </label>
+              <label class="text-xs font-semibold text-[#334155]">Phone
+                <input class="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm font-normal" [value]="orgDraft().phone" (input)="setOrgDraft('phone', $event)" />
+              </label>
+              <label class="text-xs font-semibold text-[#334155]">Logo URL
+                <input class="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm font-normal" [value]="orgDraft().logoUrl" (input)="setOrgDraft('logoUrl', $event)" />
+              </label>
+              <label class="text-xs font-semibold text-[#334155] sm:col-span-2">Description
+                <textarea rows="3" class="mt-1 w-full rounded-lg border border-[#CBD5E1] px-3 py-2 text-sm font-normal" [value]="orgDraft().description" (input)="setOrgDraft('description', $event)"></textarea>
+              </label>
+              <label class="flex items-center gap-2 text-xs font-semibold text-[#334155] sm:col-span-2">
+                <input type="checkbox" [checked]="orgDraft().emailVerified" (change)="setOrgVerified($event)" />
+                Email verified (untick to make the organization verify again at next sign-in)
+              </label>
+            </div>
+
+            @if (orgError()) {
+              <p class="mt-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700" role="alert">{{ orgError() }}</p>
+            }
+
+            <div class="mt-5 flex flex-wrap justify-end gap-2">
+              <button type="button" (click)="manageOrg(detail.organization.id, '/organization')" class="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] px-4 py-2 text-xs font-semibold text-[#334155] hover:bg-[#F8FAFC]">
+                <mat-icon class="text-sm">manage_accounts</mat-icon> Open as organization
+              </button>
+              <button type="button" [disabled]="savingOrg()" (click)="saveOrg()" class="inline-flex items-center gap-1.5 rounded-lg bg-[#4F46E5] px-4 py-2 text-xs font-semibold text-white hover:bg-[#4338CA] disabled:opacity-60">
+                <mat-icon class="text-sm">save</mat-icon> {{ savingOrg() ? 'Saving...' : 'Save changes' }}
+              </button>
+            </div>
+
+            <h3 class="mt-7 text-sm font-bold text-[#0F172A]">Events of this organization ({{ detail.events.length }})</h3>
+            <div class="mt-2 divide-y divide-[#E2E8F0] rounded-xl border border-[#E2E8F0]">
+              @for (ev of detail.events; track ev.id) {
+                <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-3 text-xs">
+                  <div class="min-w-0">
+                    <p class="truncate font-semibold text-[#0F172A]">{{ ev.name }}</p>
+                    <p class="text-[#64748B]">{{ ev.publicationStatus.replace('_', ' ') }} · {{ ev.registeredCount }} / {{ ev.maxRegistrations }} registered</p>
+                  </div>
+                  <div class="flex gap-2">
+                    @if (ev.publicationStatus === 'published') {
+                      <a [routerLink]="['/event', ev.slug]" target="_blank" class="rounded-lg border border-[#E2E8F0] px-3 py-1.5 font-semibold text-[#334155] hover:bg-[#F8FAFC]">Public page</a>
+                    }
+                    <button type="button" (click)="manageOrg(detail.organization.id, '/events/' + ev.id + '/manage')" class="rounded-lg border border-[#E2E8F0] px-3 py-1.5 font-semibold text-[#334155] hover:bg-[#F8FAFC]">Edit</button>
+                  </div>
+                </div>
+              } @empty {
+                <p class="px-3 py-4 text-xs text-[#64748B]">This organization has not created any events yet.</p>
+              }
+            </div>
+          </div>
+        </div>
+      }
     </div>
   `,
 })
@@ -1270,6 +1371,75 @@ export class AdminDashboard implements OnInit {
     try {
       await this.api.restoreEvent(id);
       await this.loadAll();
+    } catch (err) {
+      this.errorMessage.set(extractApiErrorMessage(err));
+    }
+  }
+
+  protected readonly orgDetail = signal<Awaited<ReturnType<ApiClient["getAdminOrganization"]>> | null>(null);
+  protected readonly orgDraft = signal({ name: "", email: "", phone: "", logoUrl: "", description: "", emailVerified: true });
+  protected readonly orgError = signal("");
+  protected readonly savingOrg = signal(false);
+
+  /**
+   * WHAT:  Opens the profile panel of one organization with its real data from the database.
+   * WHERE: "View / Edit" button.
+   */
+  protected async openOrg(id: string): Promise<void> {
+    this.orgError.set("");
+    try {
+      const detail = await this.api.getAdminOrganization(id);
+      const o = detail.organization;
+      this.orgDraft.set({ name: o.name, email: o.email, phone: o.phone ?? "", logoUrl: o.logoUrl ?? "", description: o.description ?? "", emailVerified: o.emailVerified !== false });
+      this.orgDetail.set(detail);
+    } catch (err) {
+      this.errorMessage.set(extractApiErrorMessage(err));
+    }
+  }
+
+  protected closeOrg(): void {
+    this.orgDetail.set(null);
+  }
+
+  protected setOrgDraft(key: "name" | "email" | "phone" | "logoUrl" | "description", event: Event): void {
+    const value = (event.target as HTMLInputElement | HTMLTextAreaElement).value;
+    this.orgDraft.update((d) => ({ ...d, [key]: value }));
+  }
+
+  protected setOrgVerified(event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+    this.orgDraft.update((d) => ({ ...d, emailVerified: checked }));
+  }
+
+  /**
+   * WHAT:  Saves the edited organization profile (PATCH /admin/organizations/:id).
+   * WHERE: "Save changes" button.
+   */
+  protected async saveOrg(): Promise<void> {
+    const detail = this.orgDetail();
+    if (!detail) return;
+    this.savingOrg.set(true);
+    this.orgError.set("");
+    try {
+      await this.api.updateAdminOrganization(detail.organization.id, this.orgDraft());
+      this.orgDetail.set(null);
+      await this.loadAll();
+    } catch (err) {
+      this.orgError.set(extractApiErrorMessage(err));
+    } finally {
+      this.savingOrg.set(false);
+    }
+  }
+
+  /**
+   * WHAT:  Opens an organization's own workspace page (dashboard, event manager, profile ...) as that organization, in admin support mode.
+   * WHERE: "Manage" / "Edit event" buttons.
+   */
+  protected async manageOrg(organizationId: string, path: string): Promise<void> {
+    try {
+      await this.auth.startSupportSession(organizationId);
+      this.orgDetail.set(null);
+      await this.router.navigateByUrl(path);
     } catch (err) {
       this.errorMessage.set(extractApiErrorMessage(err));
     }

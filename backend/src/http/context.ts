@@ -6,6 +6,7 @@ import { rateLimit } from 'express-rate-limit';
 import type { Config } from '../config.js';
 import { authenticate, type Role } from '../services/auth.js';
 import type { SendMail } from '../services/notifications.js';
+import type { SendSms } from '../services/sms.js';
 import type { Storage } from '../services/storage.js';
 
 /**
@@ -13,7 +14,7 @@ import type { Storage } from '../services/storage.js';
  * WHY:   Explicit dependency injection; tests can pass fakes (stub mailer, stub Cloudinary).
  * WHERE: createApp() passes it to every *Routes(context) factory.
  */
-export interface Context { config: Config; sendMail: SendMail; storage: Storage }
+export interface Context { config: Config; sendMail: SendMail; storage: Storage; sendSms?: SendSms }
 
 declare global {
   namespace Express {

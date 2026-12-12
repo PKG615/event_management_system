@@ -25,7 +25,7 @@ import type { RegistrationConfirmation } from '../../../shared/models';
   <div class="mx-auto w-full max-w-3xl space-y-5 sm:space-y-6">
 
     <!-- Navigation Header -->
-    <header class="flex min-w-0 items-center justify-between gap-2 sm:gap-4">
+    <header class="no-print flex min-w-0 items-center justify-between gap-2 sm:gap-4">
 
       <a routerLink="/" class="group flex min-w-0 items-center gap-2.5">
         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-700 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
@@ -102,7 +102,7 @@ import type { RegistrationConfirmation } from '../../../shared/models';
       <main class="animate-[fadeIn_.5s_ease-out] min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/40 sm:rounded-3xl">
 
         <!-- Success Header -->
-        <section class="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-violet-950 px-4 py-7 text-white sm:px-7 sm:py-9 md:px-8 md:py-10">
+        <section class="print-light relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-violet-950 px-4 py-7 text-white sm:px-7 sm:py-9 md:px-8 md:py-10">
 
           <div class="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-violet-500/10 blur-3xl"></div>
 
@@ -233,7 +233,7 @@ import type { RegistrationConfirmation } from '../../../shared/models';
                       </p>
 
                       <p class="mt-1 break-words text-xs font-semibold leading-relaxed text-slate-700">
-                        {{ conf.eventDate }} · {{ conf.startTime }} – {{ conf.endTime }}
+                        {{ eventDay(conf.eventDate) }} · {{ conf.startTime }} – {{ conf.endTime }}
                       </p>
                     </div>
 
@@ -269,7 +269,7 @@ import type { RegistrationConfirmation } from '../../../shared/models';
                       [src]="conf.qrCodeDataUrl"
                       alt="Registration QR Code"
                       referrerpolicy="no-referrer"
-                      class="h-36 w-36 object-contain sm:h-40 sm:w-40"
+                      class="qr-image h-36 w-36 object-contain sm:h-40 sm:w-40"
                     />
 
                   </div>
@@ -283,7 +283,7 @@ import type { RegistrationConfirmation } from '../../../shared/models';
                 <button
                   type="button"
                   (click)="downloadTicket(conf)"
-                  class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-violet-800 hover:shadow-md active:scale-[0.98] sm:w-auto"
+                  class="no-print inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-violet-800 hover:shadow-md active:scale-[0.98] sm:w-auto"
                 >
                   <mat-icon class="text-base">download</mat-icon>
                   <span>Download QR Ticket</span>
@@ -295,7 +295,7 @@ import type { RegistrationConfirmation } from '../../../shared/models';
           </section>
 
           <!-- Email Status -->
-          <section class="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-5">
+          <section class="no-print rounded-xl border border-slate-200 bg-white p-3.5 sm:p-5">
 
             <div class="flex min-w-0 items-start gap-3">
 
@@ -393,7 +393,7 @@ import type { RegistrationConfirmation } from '../../../shared/models';
           </section>
 
           <!-- Bottom Actions -->
-          <footer class="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <footer class="no-print flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
 
             <a
               [routerLink]="['/event', conf.eventSlug]"
@@ -455,6 +455,11 @@ export class RegistrationSuccess implements OnInit {
    * WHY:   Answers can be of several types.
    * WHERE: Template.
    */
+  /** Event date as YYYY-MM-DD (the API sends a full ISO timestamp). */
+  protected eventDay(value: string): string {
+    return String(value ?? '').slice(0, 10);
+  }
+
   protected formatValue(val: string | string[] | number | null): string {
     if (val === null || val === undefined || val === '') return '—';
     if (Array.isArray(val)) return val.join(', ');
@@ -504,14 +509,17 @@ export class RegistrationSuccess implements OnInit {
       g.fillText(this.fit(g, value, 640), 40, y + 34);
       y += 88;
     }
-    if (qr) g.drawImage(qr, 220, y + 10, 280, 280);
+    if (qr) {
+      g.imageSmoothingEnabled = false; // keeps the QR modules crisp so phones can scan the saved PNG
+      g.drawImage(qr, 200, y + 10, 320, 320);
+    }
     g.fillStyle = '#0f172a';
     g.font = 'bold 28px monospace';
     g.textAlign = 'center';
-    g.fillText(conf.registrationCode, 360, y + 335);
+    g.fillText(conf.registrationCode, 360, y + 375);
     g.fillStyle = '#64748b';
     g.font = '16px Arial, sans-serif';
-    g.fillText('Show this QR code at the entrance. It is checked against the registration database.', 360, y + 370);
+    g.fillText('Show this QR code at the entrance. It is checked against the registration database.', 360, y + 410);
     canvas.toBlob((blob) => {
       if (!blob) return;
       const url = URL.createObjectURL(blob);
@@ -521,7 +529,8 @@ export class RegistrationSuccess implements OnInit {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
+      // Revoking straight away cancels the download in some browsers (Firefox, mobile Safari).
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }, 'image/png');
   }
 
@@ -538,6 +547,7 @@ export class RegistrationSuccess implements OnInit {
    * WHERE: Print button.
    */
   protected printPass(): void {
-    window.print();
+    // Print on the next frame so Angular has finished rendering; browsers ignore print() called mid-change-detection in some cases.
+    setTimeout(() => window.print(), 0);
   }
 }

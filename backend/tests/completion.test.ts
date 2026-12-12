@@ -29,7 +29,7 @@ before(async () => {
   server = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
   await connect(server.getUri('completion'));
   for (const m of Object.values(mongoose.models)) await m.init();
-  const config = loadConfig({ JWT_SECRET: 'x'.repeat(40), RATE_LIMIT: 'off', STORAGE: 'cloudinary', CLOUDINARY_CLOUD_NAME: 'demo', CLOUDINARY_API_KEY: '1', CLOUDINARY_API_SECRET: 's' });
+  const config = loadConfig({ JWT_SECRET: 'x'.repeat(40), RATE_LIMIT: 'off', EMAIL_OTP_ENABLED: 'false', STORAGE: 'cloudinary', CLOUDINARY_CLOUD_NAME: 'demo', CLOUDINARY_API_KEY: '1', CLOUDINARY_API_SECRET: 's' });
   app = createApp({ config, sendMail: async () => undefined, storage: createCloudinaryStorage('demo', '1', 's') });
 });
 after(async () => { globalThis.fetch = realFetch; await disconnect(); await server.stop(); });
@@ -109,6 +109,10 @@ test('QR ticket is real, verifiable and never trusted on its own', async () => {
   const code = reg.body.registrationId;
   const conf = (await request(app).get(`${api}/public/registrations/${code}`).expect(200)).body.confirmation;
   assert.match(conf.qrCodeDataUrl, /^data:image\/png;base64,[A-Za-z0-9+/=]{200,}/);
+  // The QR carries a full link that phone cameras can open (not bare "EF:<code>" text).
+  assert.equal(conf.ticketUrl, `http://localhost:4200/ticket/${code}`);
+  const other = (await request(app).get(`${api}/public/registrations/${code}?origin=https://evil.example`).expect(200)).body.confirmation;
+  assert.equal(other.ticketUrl, `http://localhost:4200/ticket/${code}`); // unknown origins are ignored
 
   const pub = (await request(app).get(`${api}/public/registrations/${code}/verify`).expect(200)).body;
   assert.deepEqual([pub.valid, pub.eventName, 'participantName' in pub], [true, 'Check Day', false]);
@@ -117,6 +121,7 @@ test('QR ticket is real, verifiable and never trusted on its own', async () => {
   const verify = (token: any, c = `EF:${code}`) => request(app).post(`${api}/events/${e.event.id}/verify-ticket`).set(token).send({ code: c });
   const ok = (await verify(auth).expect(200)).body;
   assert.deepEqual([ok.valid, ok.participantName], [true, 'Asha']);
+  assert.equal((await verify(auth, conf.ticketUrl).expect(200)).body.valid, true); // scanned link works at the check-in desk
   assert.equal((await verify(auth, 'EF:REG-FFFFFFFFFFFFFFFF').expect(200)).body.valid, false);
   await verify(await signup()).expect(404); // another organization
   await request(app).post(`${api}/events/${e.event.id}/verify-ticket`).send({ code }).expect(401);

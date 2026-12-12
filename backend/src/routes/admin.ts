@@ -4,8 +4,9 @@
 import { Router } from 'express';
 import * as s from '../http/schemas.js';
 import { limiter, me, param, requireRole, type Context } from '../http/context.js';
-import { Event, Organization, PlatformAdmin, TicketCategory, ContactMessage } from '../models/index.js';
-import { login, logout } from '../services/auth.js';
+import { AuditLog, Event, Organization, PlatformAdmin, TicketCategory, ContactMessage } from '../models/index.js';
+import { AppError } from '../errors.js';
+import { issueToken, login, logout } from '../services/auth.js';
 import * as admin from '../services/admin.js';
 import { adminListEvents, adminOverview, adminRegistrationTotals } from '../services/eventTools.js';
 import { createEvent, setStatus } from '../services/events.js';
@@ -139,6 +140,53 @@ export function adminRoutes({ config }: Context) {
     const action = status === 'active' ? admin.activateOrganization : admin.deactivateOrganization;
     await action(me(req), param(req, 'id'), reason);
     res.status(204).end();
+  });
+  /**
+   * WHAT:  API: GET /admin/organizations/:id -> { organization, events }. Full profile (verification state included) and every event of that organization.
+   * WHY:   Admin can open any organization profile and see its public pages.
+   * WHERE: admin-dashboard.ts "View / edit" panel.
+   */
+  router.get('/organizations/:id', async (req, res) => {
+    const organization = await Organization.findById(param(req, 'id')).select('-tokenVersion').lean();
+    if (!organization) throw new AppError('NOT_FOUND', 'Organization not found');
+    const events = await Event.find({ organizationId: organization._id, deletedAt: null }).sort({ createdAt: -1 })
+      .select('name slug eventDate publicationStatus registrationStatus registeredCount maxRegistrations cancelledAt').lean();
+    res.json({ organization: { ...organization, id: String(organization._id) }, events: events.map((e) => ({ ...e, id: String(e._id) })) });
+  });
+  /**
+   * WHAT:  API: PATCH /admin/organizations/:id. Edits name, e-mail, phone, description, logo and the verified flags.
+   * WHY:   The admin can modify everything on an organization profile; logged in the audit trail.
+   * WHERE: admin-dashboard.ts "View / edit" panel.
+   */
+  router.patch('/organizations/:id', async (req, res) => {
+    const changes = s.adminUpdateOrganization.parse(req.body);
+    const now = new Date();
+    const set: Record<string, unknown> = { ...changes };
+    if (changes.emailVerified === true) set.emailVerifiedAt = now;
+    if (changes.phoneVerified === true) set.phoneVerifiedAt = now;
+    let organization;
+    try {
+      organization = await Organization.findByIdAndUpdate(param(req, 'id'), set, { returnDocument: 'after', runValidators: true }).select('-passwordHash -tokenVersion').lean();
+    } catch (error: any) {
+      if (error?.code === 11000) throw new AppError('CONFLICT', 'Another organization already uses this e-mail');
+      throw error;
+    }
+    if (!organization) throw new AppError('NOT_FOUND', 'Organization not found');
+    await AuditLog.create({ adminId: me(req), action: 'organization.update', targetId: organization._id, reason: `Profile fields changed: ${Object.keys(changes).join(', ') || 'none'}` });
+    res.json({ organization: { ...organization, id: String(organization._id) } });
+  });
+  /**
+   * WHAT:  API: POST /admin/organizations/:id/support-session -> { token, organization }. A 2-hour organization token that opens that organization's own dashboard, events, forms, tickets and participants.
+   * WHY:   Lets the admin modify everything an organization can, using the same screens. The token is marked as issued by an admin, the action is audited, and the organization's own sessions stay untouched (tokenVersion is not changed).
+   * WHERE: admin-dashboard.ts "Manage" buttons.
+   */
+  router.post('/organizations/:id/support-session', async (req, res) => {
+    const organization = await Organization.findById(param(req, 'id')).select('-passwordHash').lean();
+    if (!organization) throw new AppError('NOT_FOUND', 'Organization not found');
+    if (organization.status !== 'active') throw new AppError('INVALID', 'Activate this organization before managing it');
+    await AuditLog.create({ adminId: me(req), action: 'organization.impersonate', targetId: organization._id, reason: 'Admin opened a support session' });
+    const { tokenVersion, ...safe } = organization;
+    res.json({ token: issueToken(config.jwtSecret, 'organization', String(organization._id), tokenVersion ?? 0, '2h', { adminSupport: me(req) }), organization: { ...safe, id: String(organization._id) } });
   });
   /**
    * WHAT:  API: POST /admin/events. Admin creates (and optionally publishes) an event for an organization, with a first ticket.

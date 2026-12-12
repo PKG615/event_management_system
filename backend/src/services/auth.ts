@@ -42,8 +42,8 @@ export type TokenTtl = `${number}${'s' | 'm' | 'h' | 'd'}`;
  * WHY:   tokenVersion lets logout invalidate all tokens at once.
  * WHERE: login(), signup route.
  */
-export const issueToken = (secret: string, role: Role, id: string, version = 0, ttl: TokenTtl = '8h') =>
-  jwt.sign({ role, v: version }, secret, { algorithm: 'HS256', subject: id, expiresIn: ttl });
+export const issueToken = (secret: string, role: Role, id: string, version = 0, ttl: TokenTtl = '8h', extra: Record<string, unknown> = {}) =>
+  jwt.sign({ ...extra, role, v: version }, secret, { algorithm: 'HS256', subject: id, expiresIn: ttl });
 
 /** Verifies the token and re-checks the account, so logout and deactivation apply at once. */
 /**

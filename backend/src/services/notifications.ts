@@ -11,7 +11,7 @@ import { Event, Registration, TicketCategory } from '../models/index.js';
  * WHERE: sendConfirmation() claim query in this file
  */
 export const MAX_ATTEMPTS = 5;
-export type SendMail = (mail: { from: string; to: string; subject: string; text: string }) => Promise<unknown>;
+export type SendMail = (mail: { from: string; to: string; subject: string; text: string; html?: string }) => Promise<unknown>;
 
 /**
  * WHAT:  Real SMTP transport via Nodemailer, or a console logger when SMTP_URL is unset.
@@ -20,11 +20,28 @@ export type SendMail = (mail: { from: string; to: string; subject: string; text:
  */
 export function createMailer(smtpUrl: string | undefined): SendMail {
   if (smtpUrl) {
-    const transport = nodemailer.createTransport(smtpUrl);
+    // Time limits: a wrong host or blocked port must fail in seconds, not hang the signup request.
+    const transport = nodemailer.createTransport({ url: smtpUrl, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 15_000 });
     return (mail) => transport.sendMail(mail);
   }
   // Development fallback: print instead of sending.
-  return async (mail) => console.log(`[email not sent: SMTP_URL unset] subject=${mail.subject}`);
+  // The body is printed too, so a verification code can be copied from the terminal while developing.
+  return async (mail) => console.log(`[email not sent: SMTP_URL unset] to=${mail.to} subject=${mail.subject}\n${mail.text}`);
+}
+
+/**
+ * WHAT:  Opens a test connection to the SMTP server and logs whether verification e-mails can really be sent.
+ * WHY:   A wrong SMTP password or blocked port is the usual reason "no OTP arrives"; the log line names the cause at start-up.
+ * WHERE: server.ts at start-up.
+ */
+export async function checkMailer(smtpUrl: string | undefined): Promise<{ ok: boolean; reason?: string }> {
+  if (!smtpUrl) return { ok: false, reason: 'SMTP is not configured' };
+  try {
+    await nodemailer.createTransport({ url: smtpUrl, connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 10_000 }).verify();
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, reason: (error as Error).message };
+  }
 }
 
 /**

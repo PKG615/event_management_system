@@ -14,7 +14,7 @@ import { AppError, type ErrorCode } from '../errors.js';
  */
 const STATUS: Record<ErrorCode, number> = {
   INVALID: 400, INVALID_TICKET: 400, UNAUTHENTICATED: 401, FORBIDDEN: 403, NOT_FOUND: 404,
-  CONFLICT: 409, SLUG_CONFLICT: 409, CLOSED: 409, SOLD_OUT: 409, UPLOAD_FAILED: 502,
+  CONFLICT: 409, SLUG_CONFLICT: 409, CLOSED: 409, SOLD_OUT: 409, UPLOAD_FAILED: 502, NOT_VERIFIED: 403, OTP_UNAVAILABLE: 502,
 };
 
 /** Every failure leaves as { error: { code, message, details? } }. */
@@ -27,7 +27,7 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   const send = (status: number, code: string, message: string, details?: unknown) => {
     res.status(status).json({ error: { code, message, details } });
   };
-  if (error instanceof AppError) return send(STATUS[error.code], error.code, error.message);
+  if (error instanceof AppError) return send(STATUS[error.code], error.code, error.message, error.details);
   if (error instanceof ZodError) {
     return send(400, 'INVALID', error.issues[0]?.message ?? 'Invalid input', error.issues.map((i) => ({ field: i.path.join('.'), message: i.message })));
   }

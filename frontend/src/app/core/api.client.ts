@@ -20,6 +20,7 @@ import type {
   EventAnalytics,
   EventRecord,
   LandingPageConfig,
+  Organization,
   ParticipantRecord,
   PublicEventBundle,
   RegistrationConfirmation,
@@ -790,6 +791,23 @@ export class ApiClient {
     return firstValueFrom(
       this.http.get<{ confirmation: RegistrationConfirmation }>(
         `${API_BASE}/public/registrations/${registrationCode}`,
+        // The QR code links back to this same app, so tell the API which address the visitor is on.
+        { params: { origin: window.location.origin } },
+      ),
+    );
+  }
+
+  /**
+   * WHAT:  GET /public/registrations/:code/verify -> { valid, eventName?, ticketCategoryName? } (no personal data).
+   * WHY:   The page opened by scanning a ticket QR with a phone camera.
+   * WHERE: ticket-check.ts
+   */
+  verifyTicketPublic(
+    registrationCode: string,
+  ): Promise<{ valid: boolean; status?: string; eventName?: string; ticketCategoryName?: string }> {
+    return firstValueFrom(
+      this.http.get<{ valid: boolean; status?: string; eventName?: string; ticketCategoryName?: string }>(
+        `${API_BASE}/public/registrations/${encodeURIComponent(registrationCode)}/verify`,
       ),
     );
   }
@@ -835,6 +853,30 @@ export class ApiClient {
       this.http.get<{ organizations: AdminOrganizationRow[] }>(
         `${API_BASE}/admin/organizations`,
       ),
+    );
+  }
+
+  /**
+   * WHAT:  GET /admin/organizations/:id -> full profile plus all events of the organization.
+   * WHERE: admin-dashboard.ts "View / edit" panel.
+   */
+  getAdminOrganization(id: string): Promise<{
+    organization: Organization;
+    events: { id: string; name: string; slug: string; eventDate: string; publicationStatus: string; registeredCount: number; maxRegistrations: number }[];
+  }> {
+    return firstValueFrom(this.http.get<any>(`${API_BASE}/admin/organizations/${id}`));
+  }
+
+  /**
+   * WHAT:  PATCH /admin/organizations/:id (profile fields and verified flags).
+   * WHERE: admin-dashboard.ts "View / edit" panel.
+   */
+  updateAdminOrganization(
+    id: string,
+    changes: Partial<{ name: string; email: string; phone: string; description: string; logoUrl: string; emailVerified: boolean; phoneVerified: boolean }>,
+  ): Promise<{ organization: Organization }> {
+    return firstValueFrom(
+      this.http.patch<{ organization: Organization }>(`${API_BASE}/admin/organizations/${id}`, changes),
     );
   }
 

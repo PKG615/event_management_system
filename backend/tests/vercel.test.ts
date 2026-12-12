@@ -11,7 +11,7 @@ const SECRET = 'cron-secret-0123456789';
 before(async () => {
   server = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
   Object.assign(process.env, {
-    MONGODB_URI: server.getUri('vercel'), JWT_SECRET: 'x'.repeat(40), RATE_LIMIT: 'off', CRON_SECRET: SECRET, VERCEL: '1',
+    MONGODB_URI: server.getUri('vercel'), JWT_SECRET: 'x'.repeat(40), RATE_LIMIT: 'off', EMAIL_OTP_ENABLED: 'false', CRON_SECRET: SECRET, VERCEL: '1',
   });
   handler = (await import('../api/index.js')).default; // the exact file Vercel runs
 });

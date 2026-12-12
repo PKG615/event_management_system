@@ -251,8 +251,9 @@ export class Login {
     this.errorMessage.set("");
     try {
       const { email, password } = this.form.getRawValue();
-      await this.auth.login(email, password);
-      await this.router.navigate(["/dashboard"]);
+      const organization = await this.auth.login(email, password);
+      // null = right password but the account is not verified yet: a new code was sent, so open the verify page.
+      await this.router.navigate([organization ? "/dashboard" : "/verify"]);
     } catch (err) {
       this.errorMessage.set(
         extractApiErrorMessage(err, "Invalid credentials."),

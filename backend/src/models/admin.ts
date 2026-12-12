@@ -15,7 +15,7 @@ const adminSchema = new Schema(
 const auditSchema = new Schema(
   {
     adminId: { type: Schema.Types.ObjectId, ref: 'PlatformAdmin', required: true },
-    action: { type: String, enum: ['event.take_down', 'event.restore', 'organization.deactivate', 'organization.activate', 'report.review', 'report.dismiss', 'report.take_down'], required: true },
+    action: { type: String, enum: ['event.take_down', 'event.restore', 'organization.deactivate', 'organization.activate', 'organization.update', 'organization.impersonate', 'report.review', 'report.dismiss', 'report.take_down'], required: true },
     targetId: { type: Schema.Types.ObjectId, required: true },
     reason: { type: String, required: true },
   },

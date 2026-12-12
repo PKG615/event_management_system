@@ -242,6 +242,18 @@ import { AuthStore } from "../core/auth.store";
 
       <!-- MAIN WORKSPACE -->
       <div class="flex-1 min-w-0 w-full flex flex-col">
+        @if (auth.supportSession(); as support) {
+          <!-- ADMIN SUPPORT SESSION: only a platform admin can be here (token issued by POST /admin/organizations/:id/support-session) -->
+          <div class="sticky top-0 z-40 flex flex-wrap items-center justify-between gap-2 bg-amber-500 px-4 py-2 text-xs font-semibold text-white">
+            <span class="inline-flex items-center gap-1.5">
+              <mat-icon class="!text-base">admin_panel_settings</mat-icon>
+              Admin mode: you are managing "{{ support.orgName }}". Every change is saved to this organization.
+            </span>
+            <button type="button" (click)="exitSupport()" class="rounded-lg bg-white/20 px-3 py-1.5 font-bold hover:bg-white/30">
+              Back to admin dashboard
+            </button>
+          </div>
+        }
         <!-- DESKTOP TOP HEADER -->
         <header
           class="hidden lg:flex sticky top-0 z-20 items-center justify-between gap-6 xl:gap-8 px-6 xl:px-10 py-4 bg-white/95 backdrop-blur-xl border-b border-slate-200"
@@ -313,7 +325,17 @@ export class WorkspaceShell {
    * WHERE: Sign-out button.
    */
   protected async signOut(): Promise<void> {
+    const wasSupport = !!this.auth.supportSession();
     await this.auth.logout();
-    await this.router.navigate(["/login"]);
+    await this.router.navigate([wasSupport ? "/admin" : "/login"]);
+  }
+
+  /**
+   * WHAT:  Leaves the admin support session and returns to the admin dashboard.
+   * WHERE: Amber support banner.
+   */
+  protected async exitSupport(): Promise<void> {
+    this.auth.endSupportSession();
+    await this.router.navigate(["/admin"]);
   }
 }

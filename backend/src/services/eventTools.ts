@@ -87,7 +87,7 @@ const maskEmail = (e: string) => e.replace(/^(.).*(@.*)$/, '$1***$2');
  * WHY:   No phone, answers or full e-mail are exposed publicly.
  * WHERE: GET /public/registrations/:code.
  */
-export async function getConfirmation(code: string) {
+export async function getConfirmation(code: string, appUrl = 'http://localhost:4200') {
   if (typeof code !== 'string' || !/^REG-[A-F0-9]{16}$/.test(code)) throw new AppError('NOT_FOUND', 'Registration not found');
   const reg = await Registration.findOne({ registrationCode: code }).lean();
   const event = reg && (await Event.findOne({ _id: reg.eventId, deletedAt: null }).lean());
@@ -100,26 +100,29 @@ export async function getConfirmation(code: string) {
     eventName: event.name, eventSlug: event.slug, eventDate: event.eventDate, startTime: event.startTime,
     endTime: event.endTime, venueOrLocation: event.venueOrLocation, mode: event.mode,
     organizationName: organization?.name ?? '', emailDeliveryStatus: reg.confirmation?.status ?? 'pending',
-    qrCodeDataUrl: await qrFor(reg.registrationCode),
+    ticketUrl: ticketUrl(appUrl, reg.registrationCode),
+    qrCodeDataUrl: await qrFor(ticketUrl(appUrl, reg.registrationCode)),
     answers: (reg.answers ?? []).map((a: any) => ({ ...a, value: a.value?.url ?? a.value })),
   };
 }
 
-/** Text encoded in the ticket QR. It only carries the registration code: validity is always decided by the database. */
-export const qrPayload = (code: string) => `EF:${code}`;
+/** Link encoded in the ticket QR. A plain "EF:<code>" text is not recognised by phone cameras; a full https link opens the ticket page. */
+export const ticketUrl = (appUrl: string, code: string) => `${appUrl.replace(/\/+$/, '')}/ticket/${code}`;
 
 /**
- * WHAT:  Renders the QR code image (PNG data URL) for a registration code.
- * WHY:   The confirmation page and the downloadable ticket show it so organizers can scan attendees at the door.
+ * WHAT:  Renders the QR code image (PNG data URL) for the ticket link.
+ * WHY:   The confirmation page and the downloadable ticket show it so phones and organizers can scan attendees at the door.
+ *        Larger quiet zone (margin 4) and size make it scan reliably from screens and paper.
  * WHERE: getConfirmation().
  */
-async function qrFor(code: string) {
-  return QRCode.toDataURL(qrPayload(code), { margin: 1, width: 280, errorCorrectionLevel: 'M' });
+async function qrFor(text: string) {
+  return QRCode.toDataURL(text, { margin: 4, width: 512, errorCorrectionLevel: 'M' });
 }
 
+/** Accepts a bare code, the old "EF:<code>" text or the scanned ticket link, and returns the registration code. */
 const parseCode = (raw: string) => {
-  const code = String(raw ?? '').trim().replace(/^EF:/i, '').toUpperCase();
-  return /^REG-[A-F0-9]{16}$/.test(code) ? code : null;
+  const found = String(raw ?? '').trim().match(/REG-[A-F0-9]{16}/i);
+  return found ? found[0].toUpperCase() : null;
 };
 
 /**

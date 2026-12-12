@@ -11,6 +11,7 @@
     "test": "node --import tsx --test --test-concurrency=1 tests/*.test.ts",
     "db:indexes": "tsx  scripts/sync-indexes.ts",
     "db:seed": "tsx scripts/seed.ts",
+    "db:purge-demo": "tsx scripts/purge-demo.ts",
     "admin:create": "tsx scripts/create-admin.ts",
     "smoke": "tsx scripts/smoke.ts",
     "build": "tsc --noEmit"

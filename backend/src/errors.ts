@@ -8,7 +8,7 @@
  * WHERE: http/errors.ts maps each code to an HTTP status.
  */
 export type ErrorCode = 'NOT_FOUND' | 'INVALID' | 'CONFLICT' | 'CLOSED' | 'SOLD_OUT'
-  | 'UNAUTHENTICATED' | 'FORBIDDEN' | 'SLUG_CONFLICT' | 'INVALID_TICKET' | 'UPLOAD_FAILED';
+  | 'UNAUTHENTICATED' | 'FORBIDDEN' | 'NOT_VERIFIED' | 'OTP_UNAVAILABLE' | 'SLUG_CONFLICT' | 'INVALID_TICKET' | 'UPLOAD_FAILED';
 
 /**
  * WHAT:  An Error that carries a code (e.g. NOT_FOUND, SLUG_CONFLICT, UPLOAD_FAILED).
@@ -16,7 +16,7 @@ export type ErrorCode = 'NOT_FOUND' | 'INVALID' | 'CONFLICT' | 'CLOSED' | 'SOLD_
  * WHERE: Thrown in services/*.ts and routes/*.ts, caught by errorHandler.
  */
 export class AppError extends Error {
-  constructor(public code: ErrorCode, message: string) {
+  constructor(public code: ErrorCode, message: string, public details?: unknown) {
     super(message);
     this.name = 'AppError';
   }

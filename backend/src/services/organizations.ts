@@ -13,7 +13,7 @@ import { pick } from './util.js';
  */
 export async function createOrganization(input: {
   name: string; email: string; password: string; phone?: string; logoUrl?: string; description?: string;
-}) {
+}, options: { unverified?: boolean } = {}) {
   if (typeof input.password !== 'string' || input.password.length < 8 || Buffer.byteLength(input.password) > 72) {
     throw new AppError('INVALID', 'Password must be 8 to 72 bytes long');
   }
@@ -21,11 +21,13 @@ export async function createOrganization(input: {
     const org = await Organization.create({
       ...pick(input, ['name', 'email', 'phone', 'logoUrl', 'description']),
       passwordHash: await bcrypt.hash(input.password, 12),
+      // Public signup starts unverified; seed scripts and tests leave the flags unset, which counts as verified.
+      ...(options.unverified ? { emailVerified: false, ...(input.phone ? { phoneVerified: false } : {}) } : {}),
     });
     const { passwordHash: _hidden, ...safe } = org.toObject();
     return safe;
   } catch (e: any) {
-    if (e?.code === 11000) throw new AppError('CONFLICT', 'Email is already registered');
+    if (e?.code === 11000) throw new AppError('CONFLICT', 'Email is already registered. If you never finished verifying it, sign in to continue.');
     throw e;
   }
 }

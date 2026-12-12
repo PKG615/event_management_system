@@ -58,12 +58,38 @@ export const signup = z.strictObject({
  */
 export const credentials = z.strictObject({ email: z.string().max(254), password: z.string().max(200) });
 /**
+ * WHAT:  Body of POST /auth/otp/verify: which account (e-mail), which channel and the 6-digit code.
+ * WHY:   The person is not signed in yet, so the e-mail identifies the account. Wrong codes are counted per account.
+ * WHERE: routes/auth.ts
+ */
+export const verifyOtp = z.strictObject({
+  email: email.transform((v) => v.toLowerCase()),
+  channel: z.enum(['email', 'phone']),
+  code: z.string().trim().regex(/^\d{6}$/, 'Enter the 6-digit code'),
+});
+/**
+ * WHAT:  Body of POST /auth/otp/resend.
+ * WHY:   Asks for a fresh code for one channel.
+ * WHERE: routes/auth.ts
+ */
+export const resendOtp = z.strictObject({ email: email.transform((v) => v.toLowerCase()), channel: z.enum(['email', 'phone']) });
+/**
  * WHAT:  Body of PATCH /organizations/me (any subset of name, phone, description, logoUrl).
  * WHY:   Lets an organization edit its own profile only.
  * WHERE: routes/organization.ts
  */
 export const profile = z.strictObject({
   name: required(120), phone, description: text(2000), logoUrl: mediaUrl,
+}).partial();
+
+/**
+ * WHAT:  Body of PATCH /admin/organizations/:id: the admin can change every profile field and the verification flags.
+ * WHY:   Platform admins manage any organization profile.
+ * WHERE: routes/admin.ts
+ */
+export const adminUpdateOrganization = z.strictObject({
+  name: required(120), email: email.transform((v) => v.toLowerCase()), phone: z.union([phone, z.literal('')]), description: text(2000),
+  logoUrl: z.union([mediaUrl, z.literal('')]), emailVerified: z.boolean(), phoneVerified: z.boolean(),
 }).partial();
 
 /**

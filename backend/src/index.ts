@@ -1,13 +1,14 @@
 /**
- * FILE: Barrel file: re-exports the data layer (DB, models, services) for scripts such as scripts/seed.ts.
- * The HTTP app does not import from here.
+ * FILE: Barrel export of all models.
  */
-export * from './db.js';
-export * from './services/storage.js';
-export * from './errors.js';
-export * from './models/index.js';
-export * from './services/organizations.js';
-export * from './services/events.js';
-export * from './services/registrations.js';
-export * from './services/exportCsv.js';
-export * from './services/admin.js';
+export * from './organization.js';
+export * from './event.js';
+export * from './landingPage.js';
+export * from './registrationForm.js';
+export * from './ticketCategory.js';
+export * from './registration.js';
+export * from './admin.js';
+export * from './upload.js';
+export * from './contactMessage.js';
+export * from './eventReport.js';
+export * from './otpChallenge.js';

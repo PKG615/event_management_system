@@ -11,6 +11,11 @@ const schema = new Schema(
     passwordHash: { type: String, required: true, select: false },
     logoUrl: String,
     description: { type: String, maxlength: 2000 },
+    // Set to false at signup while OTP verification is required. Older accounts have no value, which counts as verified.
+    emailVerified: { type: Boolean },
+    emailVerifiedAt: Date,
+    phoneVerified: { type: Boolean },
+    phoneVerifiedAt: Date,
     status: { type: String, enum: ['active', 'deactivated'], default: 'active' },
     tokenVersion: { type: Number, default: 0 }, // bumped on logout to revoke tokens
   },

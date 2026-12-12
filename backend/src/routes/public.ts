@@ -111,7 +111,10 @@ export function publicRoutes({ config, sendMail, storage }: Context) {
    * WHERE: pages/public/registration-success.ts
    */
   router.get('/registrations/:code', limiter(config, 60), async (req, res) => {
-    res.json({ confirmation: await getConfirmation(param(req, 'code')) });
+    // The QR link must point at the app the visitor is using; only known app origins are accepted.
+    const asked = typeof req.query.origin === 'string' ? req.query.origin.replace(/\/+$/, '') : '';
+    const appUrl = [config.publicAppUrl, ...config.corsOrigins].includes(asked) ? asked : config.publicAppUrl;
+    res.json({ confirmation: await getConfirmation(param(req, 'code'), appUrl) });
   });
 
   /**

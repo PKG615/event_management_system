@@ -383,3 +383,37 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Printing the registration pass: keep colours/QR, drop buttons and navigation, no dark backgrounds (they are not printed by default). */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html, body {
+    background: #fff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-light {
+    background: #fff !important;
+    border-bottom: 2px solid #6d28d9;
+  }
+  .print-light, .print-light * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  .print-light > div[class*="blur"] {
+    display: none !important;
+  }
+  .qr-image {
+    width: 220px !important;
+    height: 220px !important;
+    image-rendering: pixelated;
+  }
+  main, section {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+}

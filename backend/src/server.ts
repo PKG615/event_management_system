@@ -5,7 +5,7 @@
 import { loadConfig } from "./config.js";
 import { connect, disconnect } from "./db.js";
 import { createApp } from "./app.js";
-import { createMailer, retryPending } from "./services/notifications.js";
+import { checkMailer, createMailer, retryPending } from "./services/notifications.js";
 import { createStorage, verifyCloudinary } from "./services/storage.js";
 import { cleanupOrphans } from "./services/uploads.js";
 import dotenv from "dotenv";
@@ -25,6 +25,14 @@ try {
   process.exit(1);
 }
 const sendMail = createMailer(config.smtpUrl);
+{
+  const mail = await checkMailer(config.smtpUrl);
+  if (mail.ok) console.log("Email: SMTP connected, verification codes will be e-mailed");
+  else if (!config.smtpUrl)
+    console.warn("WARNING: SMTP is not configured (SMTP_URL or SMTP_HOST/SMTP_USER/SMTP_PASS in backend/.env). Verification codes are only PRINTED in this terminal and nobody receives an e-mail.");
+  else
+    console.error(`WARNING: cannot reach the SMTP server (${mail.reason}). Verification e-mails will fail until SMTP settings in backend/.env are correct.`);
+}
 const storage = createStorage(config);
 console.log(`Image storage: ${config.storage}`);
 if (config.storage === "cloudinary") {

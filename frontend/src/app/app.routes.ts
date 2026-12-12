@@ -24,6 +24,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/auth/login').then((m) => m.Login),
   },
   {
+    path: 'verify',
+    loadComponent: () => import('./pages/auth/verify-otp').then((m) => m.VerifyOtp),
+  },
+  {
     path: 'dashboard',
     canActivate: [orgAuthGuard],
     loadComponent: () => import('./pages/dashboard/dashboard').then((m) => m.Dashboard),
@@ -77,6 +81,10 @@ export const routes: Routes = [
     path: 'registration/:registrationCode/success',
     loadComponent: () =>
       import('./pages/public/registration-success').then((m) => m.RegistrationSuccess),
+  },
+  {
+    path: 'ticket/:registrationCode',
+    loadComponent: () => import('./pages/public/ticket-check').then((m) => m.TicketCheck),
   },
   {
     path: 'admin/login',

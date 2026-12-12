@@ -24,7 +24,7 @@ before(async () => {
   server = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
   await connect(server.getUri('flow'));
   for (const m of Object.values(mongoose.models)) await m.init();
-  const config = loadConfig({ JWT_SECRET: 'x'.repeat(40), RATE_LIMIT: 'off', STORAGE: 'cloudinary', CLOUDINARY_CLOUD_NAME: 'demo', CLOUDINARY_API_KEY: '1', CLOUDINARY_API_SECRET: 's' });
+  const config = loadConfig({ JWT_SECRET: 'x'.repeat(40), RATE_LIMIT: 'off', EMAIL_OTP_ENABLED: 'false', STORAGE: 'cloudinary', CLOUDINARY_CLOUD_NAME: 'demo', CLOUDINARY_API_KEY: '1', CLOUDINARY_API_SECRET: 's' });
   app = createApp({ config, sendMail: async () => undefined, storage: createCloudinaryStorage('demo', '1', 's') });
 });
 after(async () => { globalThis.fetch = realFetch; await disconnect(); await server.stop(); });
