@@ -50,7 +50,9 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
         isEditMode() ? 'Edit Event Details & Media' : 'Create New Event'
       "
     >
-      <div class="w-full min-w-0 max-w-7xl mx-auto space-y-5 sm:space-y-6 lg:space-y-8">
+      <div
+        class="w-full min-w-0 max-w-7xl mx-auto space-y-5 sm:space-y-6 lg:space-y-8"
+      >
         <!-- Event Stepper -->
         @if (isEditMode() && loadedEvent()) {
           <app-event-stepper [event]="loadedEvent()!" />
@@ -58,23 +60,68 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
         <!-- Loading State -->
         @if (loading()) {
+          <!-- ANIMATED RESPONSIVE SKELETON LOADER -->
           <div
-            class="w-full min-w-0 bg-white border border-purple-100 rounded-2xl
-                   p-4 sm:p-6 lg:p-8 shadow-sm animate-pulse space-y-5"
+            class="group relative w-full min-w-0 overflow-hidden rounded-2xl border border-violet-100 bg-white p-4 shadow-sm transition-all duration-500 hover:shadow-md motion-safe:animate-[fade-in_0.5s_ease-out_both] sm:p-6 lg:p-8"
           >
-            <div class="space-y-2">
-              <div class="h-6 w-1/2 sm:w-1/3 bg-slate-200 rounded"></div>
-              <div class="h-4 w-3/4 bg-slate-100 rounded"></div>
-            </div>
+            <!-- DECORATIVE BACKGROUND -->
+            <div
+              class="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-100/40 blur-3xl transition-transform duration-700 group-hover:scale-125"
+            ></div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="h-12 bg-slate-100 rounded-lg"></div>
-              <div class="h-12 bg-slate-100 rounded-lg"></div>
-              <div class="h-12 bg-slate-100 rounded-lg"></div>
-              <div class="h-12 bg-slate-100 rounded-lg"></div>
-            </div>
+            <div class="relative space-y-5 sm:space-y-6">
+              <!-- HEADER SKELETON -->
+              <div class="space-y-3">
+                <div
+                  class="h-6 w-1/2 rounded-lg bg-gradient-to-r from-violet-100 via-slate-200 to-violet-100 motion-safe:animate-pulse sm:w-1/3"
+                ></div>
 
-            <div class="h-36 bg-slate-100 rounded-xl"></div>
+                <div
+                  class="h-4 w-3/4 max-w-md rounded-md bg-slate-100 motion-safe:animate-pulse [animation-delay:150ms]"
+                ></div>
+              </div>
+
+              <!-- FORM FIELDS SKELETON -->
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+                @for (item of [1, 2, 3, 4]; track item) {
+                  <div
+                    class="relative h-12 min-w-0 overflow-hidden rounded-xl border border-slate-100 bg-slate-100 motion-safe:animate-pulse"
+                    [style.animation-delay]="item * 120 + 'ms'"
+                  >
+                    <div
+                      class="absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-gradient-to-r from-transparent via-white/70 to-transparent motion-safe:animate-[shimmer_2s_infinite]"
+                    ></div>
+                  </div>
+                }
+              </div>
+
+              <!-- CONTENT / PREVIEW SKELETON -->
+              <div
+                class="relative min-h-36 overflow-hidden rounded-xl border border-slate-100 bg-slate-100 sm:min-h-40 lg:min-h-44 motion-safe:animate-pulse"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent motion-safe:animate-[shimmer_2s_infinite]"
+                ></div>
+              </div>
+
+              <!-- BOTTOM ACTION SKELETON -->
+              <div
+                class="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between"
+              >
+                <div
+                  class="h-3 w-2/5 max-w-40 rounded bg-slate-100 motion-safe:animate-pulse"
+                ></div>
+
+                <div class="flex gap-2 sm:justify-end">
+                  <div
+                    class="h-10 w-24 rounded-xl bg-slate-100 motion-safe:animate-pulse"
+                  ></div>
+                  <div
+                    class="h-10 w-28 rounded-xl bg-violet-100 motion-safe:animate-pulse"
+                  ></div>
+                </div>
+              </div>
+            </div>
           </div>
         } @else {
           <!-- Main Form -->
@@ -82,41 +129,59 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
           <form
             [formGroup]="form"
             (ngSubmit)="save()"
-            class="w-full min-w-0 bg-white border border-purple-100
-                   rounded-2xl p-4 sm:p-6 lg:p-8 xl:p-10
-                   space-y-7 sm:space-y-9 shadow-sm
-                   transition-shadow duration-300 hover:shadow-md"
+            class="group relative isolate w-full min-w-0 overflow-hidden rounded-2xl border border-violet-100 bg-gradient-to-br from-white via-white to-violet-50/40 p-4 shadow-sm transition-all duration-500 ease-out hover:border-violet-200 hover:shadow-xl hover:shadow-violet-100/40 motion-safe:animate-[fade-in_0.6s_ease-out_both] sm:space-y-9 sm:p-6 lg:p-8 xl:p-10"
           >
             <!-- Basic Event Information -->
-            <section class="space-y-4 sm:space-y-5">
+
+            <section class="w-full min-w-0 space-y-5 sm:space-y-6 lg:space-y-7">
+              <!-- SECTION HEADER -->
               <div
-                class="flex items-start gap-3 border-b border-slate-100
-                     pb-3 sm:pb-4 transition-colors duration-200"
+                class="group flex min-w-0 items-start gap-3 sm:gap-4
+           border-b border-slate-100 pb-4 sm:pb-5
+           transition-colors duration-300 hover:border-violet-100"
               >
                 <div
-                  class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center
-                     rounded-xl bg-violet-50 text-violet-600
-                     transition-all duration-300 hover:bg-violet-100 hover:scale-105"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center
+             rounded-xl bg-violet-50 text-violet-600
+             ring-1 ring-violet-100
+             transition-all duration-300 ease-out
+             group-hover:scale-110 group-hover:rotate-3
+             group-hover:bg-violet-100 group-hover:shadow-md
+             sm:h-12 sm:w-12 sm:rounded-2xl"
                 >
-                  <mat-icon>event</mat-icon>
+                  <mat-icon class="!text-xl sm:!text-2xl">event</mat-icon>
                 </div>
 
-                <div class="min-w-0">
-                  <h3 class="text-base sm:text-lg font-semibold text-slate-900">
+                <div class="min-w-0 flex-1">
+                  <h3
+                    class="text-base font-bold leading-snug text-slate-900
+               transition-colors duration-200
+               group-hover:text-violet-700
+               sm:text-lg lg:text-xl"
+                  >
                     Basic Event Information
                   </h3>
-                  <p class="text-xs sm:text-sm text-slate-500 mt-1">
+
+                  <p
+                    class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm"
+                  >
                     Add the essential information about your event.
                   </p>
                 </div>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6">
-                <!-- Event Name -->
-                <div class="sm:col-span-2 min-w-0">
+              <!-- FORM FIELDS -->
+              <div
+                class="grid min-w-0 grid-cols-1 gap-x-4 gap-y-5
+           sm:grid-cols-2 sm:gap-x-5 sm:gap-y-6
+           lg:gap-x-6 lg:gap-y-6"
+              >
+                <!-- EVENT NAME -->
+                <div class="min-w-0 sm:col-span-2">
                   <label
                     for="ev-name"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
+                    class="mb-2 block text-xs font-semibold text-slate-700
+               sm:text-sm"
                   >
                     Event Name <span class="text-rose-500">*</span>
                   </label>
@@ -127,28 +192,41 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
                     formControlName="name"
                     maxlength="140"
                     placeholder="e.g. Annual Product & Engineering Symposium 2027"
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           text-slate-900 placeholder:text-slate-400
-                           outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900
+               placeholder:text-slate-400
+               outline-none transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10
+               sm:px-4"
                   />
 
                   @if (
                     form.controls.name.touched && form.controls.name.invalid
                   ) {
-                    <p class="text-xs text-rose-600 mt-1.5">
-                      Event name is required and must contain 3–140 characters.
+                    <p
+                      class="mt-2 flex items-start gap-1.5 text-xs leading-relaxed
+                 text-rose-600"
+                    >
+                      <mat-icon class="!h-4 !w-4 !text-sm"
+                        >error_outline</mat-icon
+                      >
+                      <span
+                        >Event name is required and must contain 3–140
+                        characters.</span
+                      >
                     </p>
                   }
                 </div>
 
-                <!-- Description -->
-                <div class="sm:col-span-2 min-w-0">
+                <!-- EVENT DESCRIPTION -->
+                <div class="min-w-0 sm:col-span-2">
                   <label
                     for="ev-desc"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
+                    class="mb-2 block text-xs font-semibold text-slate-700
+               sm:text-sm"
                   >
                     Event Description <span class="text-rose-500">*</span>
                   </label>
@@ -158,29 +236,42 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
                     rows="5"
                     formControlName="description"
                     placeholder="Explain who this event is for and what attendees will experience..."
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           text-slate-900 placeholder:text-slate-400
-                           outline-none resize-y transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
+                    class="min-h-32 w-full min-w-0 max-w-full resize-y
+               rounded-xl border border-slate-200 bg-white
+               px-3.5 py-3 text-sm leading-relaxed text-slate-900
+               placeholder:text-slate-400 outline-none
+               transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10
+               sm:min-h-36 sm:px-4"
                   ></textarea>
 
                   @if (
                     form.controls.description.touched &&
                     form.controls.description.invalid
                   ) {
-                    <p class="text-xs text-rose-600 mt-1.5">
-                      Please enter a description of at least 10 characters.
+                    <p
+                      class="mt-2 flex items-start gap-1.5 text-xs leading-relaxed
+                 text-rose-600"
+                    >
+                      <mat-icon class="!h-4 !w-4 !text-sm"
+                        >error_outline</mat-icon
+                      >
+                      <span
+                        >Please enter a description of at least 10
+                        characters.</span
+                      >
                     </p>
                   }
                 </div>
 
-                <!-- Category -->
+                <!-- CATEGORY -->
                 <div class="min-w-0">
                   <label
                     for="ev-cat"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
+                    class="mb-2 block text-xs font-semibold text-slate-700
+               sm:text-sm"
                   >
                     Category <span class="text-rose-500">*</span>
                   </label>
@@ -188,24 +279,27 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
                   <select
                     id="ev-cat"
                     formControlName="category"
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           text-slate-900 outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900 outline-none
+               transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10
+               sm:px-4"
                   >
-                    <!-- LIST: renders one block for every cat in categories (track keeps rows stable on updates) -->
                     @for (cat of categories; track cat) {
                       <option [value]="cat">{{ cat }}</option>
                     }
                   </select>
                 </div>
 
-                <!-- Maximum Capacity -->
+                <!-- MAXIMUM CAPACITY -->
                 <div class="min-w-0">
                   <label
                     for="ev-max"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
+                    class="mb-2 block text-xs font-semibold text-slate-700
+               sm:text-sm"
                   >
                     Maximum Capacity <span class="text-rose-500">*</span>
                   </label>
@@ -216,19 +310,28 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
                     formControlName="maxRegistrations"
                     min="1"
                     placeholder="100"
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           text-slate-900 outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
+                    class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900 placeholder:text-slate-400
+               outline-none transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10
+               sm:px-4"
                   />
 
                   @if (
                     form.controls.maxRegistrations.touched &&
                     form.controls.maxRegistrations.invalid
                   ) {
-                    <p class="text-xs text-rose-600 mt-1.5">
-                      Capacity must be at least 1.
+                    <p
+                      class="mt-2 flex items-start gap-1.5 text-xs leading-relaxed
+                 text-rose-600"
+                    >
+                      <mat-icon class="!h-4 !w-4 !text-sm"
+                        >error_outline</mat-icon
+                      >
+                      <span>Capacity must be at least 1.</span>
                     </p>
                   }
                 </div>
@@ -236,265 +339,312 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
             </section>
 
             <!-- Schedule & Venue -->
-            <section class="space-y-4 sm:space-y-5">
-              <div
-                class="flex items-start gap-3 border-b border-slate-100
-                     pb-3 sm:pb-4 transition-colors duration-200"
-              >
-                <div
-                  class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center
-                     rounded-xl bg-violet-50 text-violet-600
-                     transition-all duration-300 hover:bg-violet-100 hover:scale-105"
-                >
-                  <mat-icon>calendar_month</mat-icon>
-                </div>
+           
+<section class="w-full min-w-0 space-y-5 sm:space-y-6 lg:space-y-7">
 
-                <div class="min-w-0">
-                  <h3 class="text-base sm:text-lg font-semibold text-slate-900">
-                    Schedule & Venue
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                    Set the event date, timing, mode, and location.
-                  </p>
-                </div>
-              </div>
+  <!-- SECTION HEADER -->
+  <div
+    class="group flex min-w-0 items-start gap-3 sm:gap-4
+           border-b border-slate-100 pb-4 sm:pb-5
+           transition-colors duration-300 hover:border-violet-100"
+  >
+    <div
+      class="flex h-10 w-10 shrink-0 items-center justify-center
+             rounded-xl bg-violet-50 text-violet-600
+             ring-1 ring-violet-100
+             transition-all duration-300 ease-out
+             group-hover:scale-110 group-hover:rotate-3
+             group-hover:bg-violet-100 group-hover:shadow-md
+             sm:h-12 sm:w-12 sm:rounded-2xl"
+    >
+      <mat-icon class="!text-xl sm:!text-2xl">calendar_month</mat-icon>
+    </div>
 
-              <!-- Date and Time -->
-              <div
-                class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"
-              >
-                <div class="min-w-0">
-                  <label
-                    for="ev-date"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
-                  >
-                    Event Date <span class="text-rose-500">*</span>
-                  </label>
+    <div class="min-w-0 flex-1">
+      <h3
+        class="text-base font-bold leading-snug text-slate-900
+               transition-colors duration-200 group-hover:text-violet-700
+               sm:text-lg lg:text-xl"
+      >
+        Schedule & Venue
+      </h3>
 
-                  <input
-                    id="ev-date"
-                    type="date"
-                    formControlName="eventDate"
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
-                  />
-                </div>
+      <p class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+        Set the event date, timing, mode, and location.
+      </p>
+    </div>
+  </div>
 
-                <div class="min-w-0">
-                  <label
-                    for="ev-start"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
-                  >
-                    Start Time <span class="text-rose-500">*</span>
-                  </label>
+  <!-- DATE AND TIME -->
+  <div class="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-5 xl:grid-cols-3 lg:gap-6">
 
-                  <input
-                    id="ev-start"
-                    type="time"
-                    formControlName="startTime"
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
-                  />
-                </div>
+    <!-- EVENT DATE -->
+    <div class="min-w-0">
+      <label
+        for="ev-date"
+        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+      >
+        Event Date <span class="text-rose-500">*</span>
+      </label>
 
-                <div class="min-w-0 sm:col-span-2 xl:col-span-1">
-                  <label
-                    for="ev-end"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
-                  >
-                    End Time <span class="text-rose-500">*</span>
-                  </label>
+      <input
+        id="ev-date"
+        type="date"
+        formControlName="eventDate"
+        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900 outline-none
+               transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10 sm:px-4"
+      />
+    </div>
 
-                  <input
-                    id="ev-end"
-                    type="time"
-                    formControlName="endTime"
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
-                  />
-                </div>
-              </div>
+    <!-- START TIME -->
+    <div class="min-w-0">
+      <label
+        for="ev-start"
+        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+      >
+        Start Time <span class="text-rose-500">*</span>
+      </label>
 
-              <!-- Event Mode -->
-              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
-                <div class="min-w-0">
-                  <label
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
-                  >
-                    Event Mode <span class="text-rose-500">*</span>
-                  </label>
+      <input
+        id="ev-start"
+        type="time"
+        formControlName="startTime"
+        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900 outline-none
+               transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10 sm:px-4"
+      />
+    </div>
 
-                  <div
-                    class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-xl"
-                  >
-                    <button
-                      type="button"
-                      (click)="form.controls.mode.setValue('offline')"
-                      [attr.aria-pressed]="
-                        form.controls.mode.value === 'offline'
-                      "
-                      [class.bg-white]="form.controls.mode.value === 'offline'"
-                      [class.text-violet-700]="
-                        form.controls.mode.value === 'offline'
-                      "
-                      [class.shadow-sm]="form.controls.mode.value === 'offline'"
-                      [class.text-slate-600]="
-                        form.controls.mode.value !== 'offline'
-                      "
-                      class="min-w-0 w-full px-2 py-3 text-xs sm:text-sm
-                             font-semibold rounded-lg transition-all duration-200
-                             hover:scale-[1.02] active:scale-[0.98]
-                             focus-visible:outline-none focus-visible:ring-2
-                             focus-visible:ring-violet-500 focus-visible:ring-offset-2"
-                    >
-                      <span class="flex items-center justify-center gap-1.5">
-                        <mat-icon class="!w-4 !h-4 !text-base"
-                          >location_on</mat-icon
-                        >
-                        Offline
-                      </span>
-                    </button>
+    <!-- END TIME -->
+    <div class="min-w-0 sm:col-span-2 xl:col-span-1">
+      <label
+        for="ev-end"
+        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+      >
+        End Time <span class="text-rose-500">*</span>
+      </label>
 
-                    <button
-                      type="button"
-                      (click)="form.controls.mode.setValue('online')"
-                      [attr.aria-pressed]="
-                        form.controls.mode.value === 'online'
-                      "
-                      [class.bg-white]="form.controls.mode.value === 'online'"
-                      [class.text-violet-700]="
-                        form.controls.mode.value === 'online'
-                      "
-                      [class.shadow-sm]="form.controls.mode.value === 'online'"
-                      [class.text-slate-600]="
-                        form.controls.mode.value !== 'online'
-                      "
-                      class="min-w-0 w-full px-2 py-3 text-xs sm:text-sm
-                             font-semibold rounded-lg transition-all duration-200
-                             hover:scale-[1.02] active:scale-[0.98]
-                             focus-visible:outline-none focus-visible:ring-2
-                             focus-visible:ring-violet-500 focus-visible:ring-offset-2"
-                    >
-                      <span class="flex items-center justify-center gap-1.5">
-                        <mat-icon class="!w-4 !h-4 !text-base"
-                          >videocam</mat-icon
-                        >
-                        Online
-                      </span>
-                    </button>
-                  </div>
-                </div>
+      <input
+        id="ev-end"
+        type="time"
+        formControlName="endTime"
+        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900 outline-none
+               transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10 sm:px-4"
+      />
+    </div>
+  </div>
 
-                <!-- Venue -->
-                <div class="min-w-0 lg:col-span-2">
-                  <label
-                    for="ev-venue"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
-                  >
-                    {{
-                      form.controls.mode.value === "online"
-                        ? "Online Platform / Stream Details"
-                        : "Venue / Street Address"
-                    }}
-                    <span class="text-rose-500">*</span>
-                  </label>
+  <!-- EVENT MODE AND VENUE -->
+  <div class="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
 
-                  <input
-                    id="ev-venue"
-                    type="text"
-                    formControlName="venueOrLocation"
-                    [placeholder]="
-                      form.controls.mode.value === 'online'
-                        ? 'e.g. Live Video Room (Link shared on confirmation)'
-                        : 'e.g. Civic Atrium Hall, 420 Market Street'
-                    "
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
-                  />
-                </div>
-              </div>
-            </section>
+    <!-- EVENT MODE -->
+    <div class="min-w-0">
+      <label
+        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+      >
+        Event Mode <span class="text-rose-500">*</span>
+      </label>
+
+      <div
+        class="grid grid-cols-2 gap-2 rounded-xl border border-slate-200
+               bg-slate-100/80 p-1.5"
+      >
+        <!-- OFFLINE -->
+        <button
+          type="button"
+          (click)="form.controls.mode.setValue('offline')"
+          [attr.aria-pressed]="form.controls.mode.value === 'offline'"
+          [class.bg-white]="form.controls.mode.value === 'offline'"
+          [class.text-violet-700]="form.controls.mode.value === 'offline'"
+          [class.shadow-sm]="form.controls.mode.value === 'offline'"
+          [class.ring-1]="form.controls.mode.value === 'offline'"
+          [class.ring-violet-100]="form.controls.mode.value === 'offline'"
+          [class.text-slate-600]="form.controls.mode.value !== 'offline'"
+          class="flex min-h-12 min-w-0 w-full items-center justify-center
+                 gap-1.5 rounded-lg px-2 py-3 text-xs font-semibold
+                 transition-all duration-200 ease-out
+                 hover:bg-white hover:text-violet-700
+                 hover:shadow-sm active:scale-[0.97]
+                 focus-visible:outline-none focus-visible:ring-2
+                 focus-visible:ring-violet-500 focus-visible:ring-offset-2
+                 sm:text-sm"
+        >
+          <mat-icon class="!h-5 !w-5 !text-lg">location_on</mat-icon>
+          <span>Offline</span>
+        </button>
+
+        <!-- ONLINE -->
+        <button
+          type="button"
+          (click)="form.controls.mode.setValue('online')"
+          [attr.aria-pressed]="form.controls.mode.value === 'online'"
+          [class.bg-white]="form.controls.mode.value === 'online'"
+          [class.text-violet-700]="form.controls.mode.value === 'online'"
+          [class.shadow-sm]="form.controls.mode.value === 'online'"
+          [class.ring-1]="form.controls.mode.value === 'online'"
+          [class.ring-violet-100]="form.controls.mode.value === 'online'"
+          [class.text-slate-600]="form.controls.mode.value !== 'online'"
+          class="flex min-h-12 min-w-0 w-full items-center justify-center
+                 gap-1.5 rounded-lg px-2 py-3 text-xs font-semibold
+                 transition-all duration-200 ease-out
+                 hover:bg-white hover:text-violet-700
+                 hover:shadow-sm active:scale-[0.97]
+                 focus-visible:outline-none focus-visible:ring-2
+                 focus-visible:ring-violet-500 focus-visible:ring-offset-2
+                 sm:text-sm"
+        >
+          <mat-icon class="!h-5 !w-5 !text-lg">videocam</mat-icon>
+          <span>Online</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- VENUE / LOCATION -->
+    <div class="min-w-0 lg:col-span-2">
+      <label
+        for="ev-venue"
+        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+      >
+        {{
+          form.controls.mode.value === "online"
+            ? "Online Platform / Stream Details"
+            : "Venue / Street Address"
+        }}
+        <span class="text-rose-500">*</span>
+      </label>
+
+      <input
+        id="ev-venue"
+        type="text"
+        formControlName="venueOrLocation"
+        [placeholder]="
+          form.controls.mode.value === 'online'
+            ? 'e.g. Live Video Room (Link shared on confirmation)'
+            : 'e.g. Civic Atrium Hall, 420 Market Street'
+        "
+        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900 placeholder:text-slate-400
+               outline-none transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10 sm:px-4"
+      />
+    </div>
+  </div>
+
+</section>
+
 
             <!-- Organizer Information -->
-            <section class="space-y-4 sm:space-y-5">
-              <div
-                class="flex items-start gap-3 border-b border-slate-100
-                     pb-3 sm:pb-4 transition-colors duration-200"
-              >
-                <div
-                  class="w-9 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center
-                     rounded-xl bg-violet-50 text-violet-600
-                     transition-all duration-300 hover:bg-violet-100 hover:scale-105"
-                >
-                  <mat-icon>groups</mat-icon>
-                </div>
+            
+<section class="w-full min-w-0 space-y-5 sm:space-y-6 lg:space-y-7">
 
-                <div class="min-w-0">
-                  <h3 class="text-base sm:text-lg font-semibold text-slate-900">
-                    Organizer & Contact Information
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-500 mt-1">
-                    Provide organizer and attendee contact details.
-                  </p>
-                </div>
-              </div>
+  <!-- SECTION HEADER -->
+  <div
+    class="group flex min-w-0 items-start gap-3 sm:gap-4
+           border-b border-slate-100 pb-4 sm:pb-5
+           transition-colors duration-300 hover:border-violet-100"
+  >
+    <div
+      class="flex h-10 w-10 shrink-0 items-center justify-center
+             rounded-xl bg-violet-50 text-violet-600
+             ring-1 ring-violet-100
+             transition-all duration-300 ease-out
+             group-hover:scale-110 group-hover:rotate-3
+             group-hover:bg-violet-100 group-hover:shadow-md
+             sm:h-12 sm:w-12 sm:rounded-2xl"
+    >
+      <mat-icon class="!text-xl sm:!text-2xl">groups</mat-icon>
+    </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 lg:gap-6">
-                <div class="min-w-0">
-                  <label
-                    for="ev-org-det"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
-                  >
-                    Organizer Details <span class="text-rose-500">*</span>
-                  </label>
+    <div class="min-w-0 flex-1">
+      <h3
+        class="text-base font-bold leading-snug text-slate-900
+               transition-colors duration-200
+               group-hover:text-violet-700
+               sm:text-lg lg:text-xl"
+      >
+        Organizer & Contact Information
+      </h3>
 
-                  <input
-                    id="ev-org-det"
-                    type="text"
-                    formControlName="organizerDetails"
-                    placeholder="Host department, committee, or organizer name"
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
-                  />
-                </div>
+      <p class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+        Provide organizer and attendee contact details.
+      </p>
+    </div>
+  </div>
 
-                <div class="min-w-0">
-                  <label
-                    for="ev-contact"
-                    class="block text-sm font-medium text-slate-700 mb-1.5"
-                  >
-                    Contact Information <span class="text-rose-500">*</span>
-                  </label>
+  <!-- FORM FIELDS -->
+  <div
+    class="grid min-w-0 grid-cols-1 items-start
+           gap-5 sm:grid-cols-2 sm:gap-5 lg:gap-6"
+  >
 
-                  <input
-                    id="ev-contact"
-                    type="text"
-                    formControlName="contactInformation"
-                    placeholder="events@organization.org or phone number"
-                    class="w-full min-w-0 max-w-full px-3.5 py-3 text-sm
-                           border border-slate-200 rounded-xl bg-white
-                           outline-none transition-all duration-200
-                           focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10
-                           hover:border-slate-300"
-                  />
-                </div>
-              </div>
-            </section>
+    <!-- ORGANIZER DETAILS -->
+    <div class="flex min-w-0 flex-col">
+      <label
+        for="ev-org-det"
+        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+      >
+        Organizer Details <span class="text-rose-500">*</span>
+      </label>
+
+      <input
+        id="ev-org-det"
+        type="text"
+        formControlName="organizerDetails"
+        placeholder="Host department, committee, or organizer name"
+        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900 placeholder:text-slate-400
+               outline-none transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10 sm:px-4"
+      />
+    </div>
+
+    <!-- CONTACT INFORMATION -->
+    <div class="flex min-w-0 flex-col">
+      <label
+        for="ev-contact"
+        class="mb-2 block text-xs font-semibold text-slate-700 sm:text-sm"
+      >
+        Contact Information <span class="text-rose-500">*</span>
+      </label>
+
+      <input
+        id="ev-contact"
+        type="text"
+        formControlName="contactInformation"
+        placeholder="events@organization.org or phone number"
+        class="min-h-12 w-full min-w-0 max-w-full rounded-xl
+               border border-slate-200 bg-white px-3.5 py-3
+               text-sm text-slate-900 placeholder:text-slate-400
+               outline-none transition-all duration-200 ease-out
+               hover:border-violet-300
+               focus:border-violet-500 focus:ring-4
+               focus:ring-violet-500/10 sm:px-4"
+      />
+    </div>
+
+  </div>
+</section>
+
 
             <!-- Event Media -->
             <section class="space-y-4 sm:space-y-5">
