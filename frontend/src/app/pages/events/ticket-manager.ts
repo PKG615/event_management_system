@@ -164,198 +164,286 @@ import type { EventRecord, TicketCategory } from '../../../shared/models';
         </section>
 
         <!-- Ticket Categories -->
-        <section class="ticket-category-column min-w-0 w-full space-y-4 sm:space-y-6 lg:col-span-7">
+        
+<section class="min-w-0 w-full space-y-6 sm:space-y-8 lg:col-span-7">
 
-          <!-- Existing Tickets -->
-          <div class="ticket-panel min-w-0 w-full">
-            <div class="ticket-panel-heading ticket-category-heading flex min-w-0 items-start gap-3">
-              <div class="ticket-heading-icon flex shrink-0 items-center justify-center">
-                <mat-icon>confirmation_number</mat-icon>
-              </div>
-              <div class="min-w-0">
-                <h3 class="break-words text-base font-semibold sm:text-lg">
-                  Free Ticket Categories
-                </h3>
-                <p class="mt-1 break-words text-sm">
-                  Create and manage passes for your attendees.
-                </p>
-              </div>
+  <!-- EXISTING TICKETS -->
+  <div class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-indigo-100/40">
+
+    <!-- HEADER -->
+    <div class="flex min-w-0 items-start gap-3 border-b border-slate-100 bg-gradient-to-r from-indigo-50/80 via-white to-white p-4 sm:p-5 lg:p-6">
+
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200 transition duration-300 hover:rotate-6 hover:scale-110 sm:h-12 sm:w-12">
+        <mat-icon>confirmation_number</mat-icon>
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <h3 class="break-words text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+          Free Ticket Categories
+        </h3>
+        <p class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+          Create and manage passes for your attendees.
+        </p>
+      </div>
+
+      <span class="shrink-0 rounded-full border border-indigo-100 bg-white px-3 py-1.5 text-[10px] font-bold text-indigo-700 shadow-sm sm:text-xs">
+        FREE PASSES
+      </span>
+    </div>
+
+    <!-- TICKET LIST -->
+    <div class="space-y-4 p-4 sm:p-5 lg:p-6">
+
+      @for (tkt of tickets(); track tkt.id) {
+        <article
+          class="group relative min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/50 sm:p-5"
+        >
+
+          <!-- HOVER ACCENT -->
+          <div class="absolute inset-y-0 left-0 w-1 origin-bottom scale-y-0 rounded-full bg-indigo-500 transition-transform duration-300 group-hover:scale-y-100"></div>
+
+          <!-- TICKET CONTENT -->
+          <div class="flex min-w-0 flex-col gap-4 sm:flex-row sm:items-start">
+
+            <!-- ICON -->
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:bg-indigo-600 group-hover:text-white sm:h-12 sm:w-12">
+              <mat-icon>local_activity</mat-icon>
             </div>
 
-            <div class="ticket-list mt-4 min-w-0 space-y-3 sm:mt-5">
-              <!-- LIST: renders one block for every tkt in tickets() (track keeps rows stable on updates) -->
-              @for (tkt of tickets(); track tkt.id) {
-                <article class="ticket-item flex min-w-0 flex-col gap-4 rounded-xl p-3 sm:p-4">
-                  <div class="ticket-item-main flex min-w-0 items-start gap-3">
-                    <div class="ticket-item-icon flex shrink-0 items-center justify-center">
-                      <mat-icon>local_activity</mat-icon>
-                    </div>
+            <!-- DETAILS -->
+            <div class="min-w-0 flex-1">
 
-                    <div class="min-w-0 flex-1">
-                      <div class="ticket-item-title-row flex min-w-0 flex-wrap items-center gap-2">
-                        <h4 class="min-w-0 break-words text-sm font-semibold sm:text-base">
-                          {{ tkt.name }}
-                        </h4>
-                        <span class="free-ticket-badge shrink-0">FREE</span>
-                      </div>
+              <div class="flex min-w-0 flex-wrap items-center gap-2">
+                <h4 class="min-w-0 break-words text-sm font-extrabold text-slate-900 sm:text-base">
+                  {{ tkt.name }}
+                </h4>
 
-                      @if (tkt.description) {
-                        <p class="ticket-description mt-1 break-words text-sm">
-                          {{ tkt.description }}
-                        </p>
-                      }
+                <span class="shrink-0 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1 text-[9px] font-extrabold tracking-wider text-emerald-700">
+                  FREE
+                </span>
+              </div>
 
-                      <div class="ticket-stats mt-3 grid grid-cols-3 gap-2 sm:gap-4">
-                        <div class="min-w-0">
-                          <span class="block break-words text-xs sm:text-sm">Allocated</span>
-                          <strong class="block break-words text-base sm:text-lg">
-                            {{ tkt.quantity }}
-                          </strong>
-                        </div>
-                        <div class="min-w-0">
-                          <span class="block break-words text-xs sm:text-sm">Confirmed</span>
-                          <strong class="block break-words text-base sm:text-lg">
-                            {{ tkt.confirmedCount }}
-                          </strong>
-                        </div>
-                        <div class="min-w-0">
-                          <span class="block break-words text-xs sm:text-sm">Remaining</span>
-                          <strong class="block break-words text-base sm:text-lg">
-                            {{ tkt.remainingCount }}
-                          </strong>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Ticket Actions -->
-                  <div class="ticket-item-actions flex w-full flex-wrap items-center gap-2 border-t border-slate-100 pt-3 sm:justify-end">
-                    <!-- ACTION adjustTicketQuantity(): Quick quantity change. Why: Fast capacity tweaks. -->
-                    <button
-                      type="button"
-                      (click)="adjustTicketQuantity(tkt, tkt.quantity + 10)"
-                      class="ticket-action-button flex min-w-0 flex-1 items-center justify-center gap-1 sm:flex-none"
-                    >
-                      <mat-icon>add</mat-icon>
-                      <span>10</span>
-                    </button>
-
-                    <!-- ACTION startEditTicket(): Loads a ticket into the edit form. Why: Edit mode. -->
-                    <button
-                      type="button"
-                      (click)="startEditTicket(tkt)"
-                      class="ticket-action-button flex min-w-0 flex-1 items-center justify-center gap-1 sm:flex-none"
-                    >
-                      <mat-icon>edit</mat-icon>
-                      <span>Edit</span>
-                    </button>
-
-                    <!-- ACTION removeTicket(): Deletes an unused ticket. Why: Cannot delete sold tickets (server enforces). -->
-                    <button
-                      type="button"
-                      [disabled]="tkt.confirmedCount > 0"
-                      (click)="removeTicket(tkt.id)"
-                      class="ticket-action-button ticket-delete-button flex min-w-0 flex-1 items-center justify-center gap-1 sm:flex-none"
-                    >
-                      <mat-icon>delete_outline</mat-icon>
-                      <span>Delete</span>
-                    </button>
-                  </div>
-                </article>
+              @if (tkt.description) {
+                <p class="mt-1.5 break-words text-xs leading-relaxed text-slate-500 sm:text-sm">
+                  {{ tkt.description }}
+                </p>
               }
+
+              <!-- TICKET STATISTICS -->
+              <div class="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+
+                <div class="min-w-0 rounded-xl border border-slate-100 bg-slate-50 p-2.5 transition-colors duration-300 group-hover:bg-indigo-50/60 sm:p-3">
+                  <div class="flex flex-wrap items-center gap-1 text-[10px] font-semibold text-slate-500 sm:text-xs">
+                    <mat-icon class="text-sm text-indigo-500">confirmation_number</mat-icon>
+                    Allocated
+                  </div>
+                  <strong class="mt-2 block break-words text-lg font-extrabold tabular-nums text-slate-900 sm:text-xl">
+                    {{ tkt.quantity }}
+                  </strong>
+                </div>
+
+                <div class="min-w-0 rounded-xl border border-slate-100 bg-slate-50 p-2.5 transition-colors duration-300 group-hover:bg-indigo-50/60 sm:p-3">
+                  <div class="flex flex-wrap items-center gap-1 text-[10px] font-semibold text-slate-500 sm:text-xs">
+                    <mat-icon class="text-sm text-emerald-500">check_circle</mat-icon>
+                    Confirmed
+                  </div>
+                  <strong class="mt-2 block break-words text-lg font-extrabold tabular-nums text-slate-900 sm:text-xl">
+                    {{ tkt.confirmedCount }}
+                  </strong>
+                </div>
+
+                <div class="min-w-0 rounded-xl border border-slate-100 bg-slate-50 p-2.5 transition-colors duration-300 group-hover:bg-indigo-50/60 sm:p-3">
+                  <div class="flex flex-wrap items-center gap-1 text-[10px] font-semibold text-slate-500 sm:text-xs">
+                    <mat-icon class="text-sm text-amber-500">event_seat</mat-icon>
+                    Remaining
+                  </div>
+                  <strong class="mt-2 block break-words text-lg font-extrabold tabular-nums text-slate-900 sm:text-xl">
+                    {{ tkt.remainingCount }}
+                  </strong>
+                </div>
+
+              </div>
             </div>
           </div>
 
-          <!-- Add / Edit Ticket Category -->
-          <!-- ACTION saveTicket(): Creates or updates a ticket. Why: Core ticket action. -->
-          <form
-            [formGroup]="ticketForm"
-            (ngSubmit)="saveTicket()"
-            class="ticket-panel ticket-form-panel min-w-0 w-full"
-          >
-            <div class="ticket-panel-heading ticket-form-heading flex min-w-0 flex-wrap items-start gap-3">
-              <div class="ticket-heading-icon flex shrink-0 items-center justify-center">
-                <mat-icon>{{ editingTicketId() ? 'edit_note' : 'add_circle_outline' }}</mat-icon>
-              </div>
+          <!-- ACTIONS -->
+          <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4 sm:justify-end">
 
-              <div class="min-w-0 flex-1">
-                <h3 class="break-words text-base font-semibold sm:text-lg">
-                  {{ editingTicketId() ? 'Edit Ticket Category' : 'Add Ticket Category' }}
-                </h3>
-                <p class="mt-1 break-words text-sm">
-                  Configure the name, allocation and details of your pass.
-                </p>
-              </div>
+            <button
+              type="button"
+              (click)="adjustTicketQuantity(tkt, tkt.quantity + 10)"
+              class="inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-600 hover:bg-indigo-600 hover:text-white hover:shadow-md hover:shadow-indigo-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:flex-none sm:px-4"
+            >
+              <mat-icon class="text-base">add</mat-icon>
+              <span>10</span>
+            </button>
 
-              @if (editingTicketId()) {
-                <!-- ACTION cancelEdit(): Leaves edit mode. Why: Reset form. -->
-                <button
-                  type="button"
-                  (click)="cancelEdit()"
-                  class="ticket-cancel-button flex shrink-0 items-center justify-center"
-                >
-                  Cancel edit
-                </button>
-              }
-            </div>
+            <button
+              type="button"
+              (click)="startEditTicket(tkt)"
+              class="inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:flex-none sm:px-4"
+            >
+              <mat-icon class="text-base">edit</mat-icon>
+              <span>Edit</span>
+            </button>
 
-            <div class="mt-5 grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5">
-              <div class="ticket-field min-w-0 sm:col-span-2">
-                <label for="tkt-cat-name" class="block">
-                  Category Name <span>*</span>
-                </label>
-                <input
-                  id="tkt-cat-name"
-                  type="text"
-                  formControlName="name"
-                  placeholder="e.g., Student Pass"
-                  class="ticket-plain-input box-border w-full min-w-0"
-                />
-              </div>
+            <button
+              type="button"
+              [disabled]="tkt.confirmedCount > 0"
+              (click)="removeTicket(tkt.id)"
+              class="inline-flex min-h-10 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-xs font-bold text-rose-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-rose-500 hover:bg-rose-600 hover:text-white hover:shadow-md hover:shadow-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:bg-rose-50 disabled:hover:text-rose-600 sm:flex-none sm:px-4"
+            >
+              <mat-icon class="text-base">delete_outline</mat-icon>
+              <span>Delete</span>
+            </button>
 
-              <div class="ticket-field min-w-0">
-                <label for="tkt-cat-qty" class="block">
-                  Quantity <span>*</span>
-                </label>
-                <input
-                  id="tkt-cat-qty"
-                  type="number"
-                  formControlName="quantity"
-                  min="1"
-                  placeholder="e.g., 100"
-                  class="ticket-plain-input box-border w-full min-w-0"
-                />
-              </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
 
-              <div class="ticket-field min-w-0 sm:col-span-3">
-                <label for="tkt-cat-desc" class="flex flex-wrap items-center gap-2">
-                  <span>Description</span>
-                  <span class="optional-label">OPTIONAL</span>
-                </label>
-                <input
-                  id="tkt-cat-desc"
-                  type="text"
-                  formControlName="description"
-                  placeholder="Optional eligibility or pass details"
-                  class="ticket-plain-input box-border w-full min-w-0"
-                />
-              </div>
-            </div>
+  <!-- ADD / EDIT TICKET FORM -->
+  <form
+    [formGroup]="ticketForm"
+    (ngSubmit)="saveTicket()"
+    class="min-w-0 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-indigo-100/40"
+  >
 
-            <div class="ticket-form-footer mt-5 flex min-w-0 flex-col gap-3 sm:flex-row sm:justify-end">
-              <button
-                type="submit"
-                [disabled]="savingTicket()"
-                class="ticket-primary-button flex w-full items-center justify-center gap-2 sm:w-auto"
-              >
-                <mat-icon>{{ editingTicketId() ? 'save' : 'add' }}</mat-icon>
-                <span class="break-words">
-                  {{ editingTicketId() ? 'Update Category' : 'Create Category' }}
-                </span>
-              </button>
-            </div>
-          </form>
-        </section>
+    <!-- FORM HEADER -->
+    <div class="flex min-w-0 flex-wrap items-start gap-3 border-b border-slate-100 bg-gradient-to-r from-indigo-50/80 via-white to-white p-4 sm:p-5 lg:p-6">
+
+      <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-200 transition duration-300 hover:rotate-6 hover:scale-110 sm:h-12 sm:w-12">
+        <mat-icon>
+          {{ editingTicketId() ? 'edit_note' : 'add_circle_outline' }}
+        </mat-icon>
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <h3 class="break-words text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+          {{ editingTicketId() ? 'Edit Ticket Category' : 'Add Ticket Category' }}
+        </h3>
+
+        <p class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm">
+          Configure the name, allocation and details of your pass.
+        </p>
+      </div>
+
+      @if (editingTicketId()) {
+        <button
+          type="button"
+          (click)="cancelEdit()"
+          class="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600 transition-all duration-300 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+        >
+          <mat-icon class="text-base">close</mat-icon>
+          Cancel edit
+        </button>
+      }
+    </div>
+
+    <!-- FORM BODY -->
+    <div class="space-y-5 p-4 sm:p-5 lg:p-6">
+
+      <div class="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-3 sm:gap-4">
+
+        <!-- CATEGORY NAME -->
+        <div class="min-w-0 sm:col-span-2">
+          <label for="tkt-cat-name" class="mb-2 block text-xs font-bold text-slate-700 sm:text-sm">
+            Category Name <span class="text-rose-500">*</span>
+          </label>
+
+          <div class="group relative">
+            <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-slate-400 transition-colors group-focus-within:text-indigo-600">
+              sell
+            </mat-icon>
+
+            <input
+              id="tkt-cat-name"
+              type="text"
+              formControlName="name"
+              placeholder="e.g., Student Pass"
+              class="box-border min-h-12 w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-3 text-sm text-slate-800 outline-none transition-all duration-300 placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+            />
+          </div>
+        </div>
+
+        <!-- QUANTITY -->
+        <div class="min-w-0">
+          <label for="tkt-cat-qty" class="mb-2 block text-xs font-bold text-slate-700 sm:text-sm">
+            Quantity <span class="text-rose-500">*</span>
+          </label>
+
+          <div class="group relative">
+            <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-slate-400 transition-colors group-focus-within:text-indigo-600">
+              numbers
+            </mat-icon>
+
+            <input
+              id="tkt-cat-qty"
+              type="number"
+              formControlName="quantity"
+              min="1"
+              placeholder="e.g., 100"
+              class="box-border min-h-12 w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-3 text-sm text-slate-800 outline-none transition-all duration-300 placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+            />
+          </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="min-w-0 sm:col-span-3">
+          <label for="tkt-cat-desc" class="mb-2 flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700 sm:text-sm">
+            Description
+            <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] font-extrabold tracking-wider text-slate-500">
+              OPTIONAL
+            </span>
+          </label>
+
+          <div class="group relative">
+            <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-slate-400 transition-colors group-focus-within:text-indigo-600">
+              description
+            </mat-icon>
+
+            <input
+              id="tkt-cat-desc"
+              type="text"
+              formControlName="description"
+              placeholder="Optional eligibility or pass details"
+              class="box-border min-h-12 w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 py-3 pl-10 pr-3 text-sm text-slate-800 outline-none transition-all duration-300 placeholder:text-slate-400 hover:border-slate-300 focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM FOOTER -->
+      <div class="flex min-w-0 flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+
+        <p class="text-xs leading-relaxed text-slate-400">
+          <mat-icon class="mr-1 inline-block align-middle text-sm">info</mat-icon>
+          Fields marked with * are required.
+        </p>
+
+        <button
+          type="submit"
+          [disabled]="savingTicket()"
+          class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-indigo-200 transition-all duration-300 hover:-translate-y-0.5 hover:bg-indigo-700 hover:shadow-xl hover:shadow-indigo-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 sm:w-auto"
+        >
+          @if (savingTicket()) {
+            <mat-icon class="animate-spin">refresh</mat-icon>
+            <span>Please wait...</span>
+          } @else {
+            <mat-icon>
+              {{ editingTicketId() ? 'save' : 'add' }}
+            </mat-icon>
+            <span>
+              {{ editingTicketId() ? 'Update Category' : 'Create Category' }}
+            </span>
+          }
+        </button>
+      </div>
+    </div>
+  </form>
+</section>
+
       </div>
     }
   </div>

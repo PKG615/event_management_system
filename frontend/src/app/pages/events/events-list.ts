@@ -1,12 +1,19 @@
 /**
  * FILE: Events list page: every event of the organization with status and quick links.
  */
-import {ChangeDetectionStrategy, Component, computed, inject, OnInit, signal} from '@angular/core';
-import {MatIconModule} from '@angular/material/icon';
-import {RouterLink} from '@angular/router';
-import {ApiClient, extractApiErrorMessage} from '../../core/api.client';
-import {WorkspaceShell} from '../../shared/workspace-shell';
-import type {EventRecord} from '../../../shared/models';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+} from "@angular/core";
+import { MatIconModule } from "@angular/material/icon";
+import { RouterLink } from "@angular/router";
+import { ApiClient, extractApiErrorMessage } from "../../core/api.client";
+import { WorkspaceShell } from "../../shared/workspace-shell";
+import type { EventRecord } from "../../../shared/models";
 
 /**
  * WHAT:  Events list component.
@@ -14,290 +21,351 @@ import type {EventRecord} from '../../../shared/models';
  * WHERE: Route "/events" (guarded).
  */
 @Component({
-  selector: 'app-events-list',
+  selector: "app-events-list",
   imports: [RouterLink, MatIconModule, WorkspaceShell],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <!-- SCREEN: Events list component. Why: GET /events. Used at: Route "/events" (guarded). -->
-    
 
-<app-workspace-shell breadcrumb="Organization Workspace" pageTitle="All Events">
-
-  <!-- Header / Search / Filters -->
-  <section
-    class="flex w-full min-w-0 flex-col gap-4 sm:gap-5 lg:flex-row lg:items-center lg:justify-between animate-enter"
-  >
-    <div
-      class="flex min-w-0 w-full flex-col gap-3 sm:gap-4 md:flex-row md:items-center lg:flex-1"
+    <app-workspace-shell
+      breadcrumb="Organization Workspace"
+      pageTitle="All Events"
     >
+      <!-- Header / Search / Filters -->
 
-      <!-- Search -->
-      <div
-        class="flex min-w-0 w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 shadow-sm transition-all duration-200 focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-100 md:max-w-md lg:max-w-lg"
+      <section
+        class="flex w-full min-w-0 flex-col gap-5 sm:gap-6 animate-enter"
       >
-        <mat-icon class="shrink-0 text-slate-400">search</mat-icon>
-
-        <input
-          type="search"
-          [value]="searchQuery()"
-          (input)="searchQuery.set($any($event.target).value)"
-          placeholder="Search events by name or category..."
-          aria-label="Search events by name or category"
-          class="w-full min-w-0 border-0 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:ring-0"
-        />
-      </div>
-
-      <!-- Status Filters -->
-      <div
-        class="flex w-full min-w-0 gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-1 sm:w-fit sm:max-w-full"
-        role="group"
-        aria-label="Filter events by status"
-      >
-        @for (tab of ['all', 'published', 'draft', 'unpublished']; track tab) {
-          <button
-            type="button"
-            (click)="statusFilter.set(tab)"
-            [class.active]="statusFilter() === tab"
-            [attr.aria-pressed]="statusFilter() === tab"
-            class="status-filter-btn shrink-0 rounded-lg px-3 py-2 text-xs font-semibold capitalize transition-all duration-200 hover:bg-white hover:text-violet-700 hover:shadow-sm active:scale-[0.97] sm:px-4 sm:text-sm"
+        <!-- Section Introduction -->
+        <div class="flex min-w-0 flex-col gap-2">
+          <span
+            class="inline-flex w-fit items-center gap-1.5 rounded-full border border-violet-100 bg-violet-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-violet-700 sm:text-xs"
           >
-            {{ tab }}
-          </button>
-        }
-      </div>
+            <mat-icon class="!h-4 !w-4 !text-sm">event_note</mat-icon>
+            Event Management
+          </span>
 
-    </div>
+          <h2
+            class="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl lg:text-3xl"
+          >
+            Manage Your Events
+          </h2>
 
-    <!-- Create Event -->
-    <a
-      routerLink="/events/new"
-      class="create-event-btn inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] sm:w-fit"
-    >
-      <mat-icon class="shrink-0">add</mat-icon>
-      <span>Create Event</span>
-    </a>
-  </section>
-
-  <!-- Error Message -->
-  @if (errorMessage()) {
-    <div
-      class="events-error mt-4 flex min-w-0 items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700 animate-enter sm:mt-5 sm:p-4"
-      role="alert"
-    >
-      <mat-icon class="shrink-0">error_outline</mat-icon>
-      <span class="min-w-0 break-words">{{ errorMessage() }}</span>
-    </div>
-  }
-
-  <!-- Loading Skeleton -->
-  @if (loading()) {
-    <div class="events-list mt-5 flex w-full min-w-0 flex-col gap-4 sm:mt-6">
-
-      @for (n of [1, 2, 3]; track n) {
-        <div
-          class="event-skeleton flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:p-5 lg:gap-5"
-        >
-          <div
-            class="skeleton-image h-40 w-full shrink-0 animate-pulse rounded-xl bg-slate-100 sm:h-28 sm:w-36 lg:h-32 lg:w-40"
-          ></div>
-
-          <div class="skeleton-content flex min-w-0 flex-1 flex-col gap-3">
-            <div class="skeleton-line skeleton-small h-3 w-24 max-w-full animate-pulse rounded bg-slate-100"></div>
-            <div class="skeleton-line skeleton-title h-6 w-3/4 max-w-full animate-pulse rounded bg-slate-100"></div>
-            <div class="skeleton-line skeleton-medium h-4 w-1/2 max-w-full animate-pulse rounded bg-slate-100"></div>
-          </div>
-
-          <div class="skeleton-actions grid w-full grid-cols-2 gap-2 sm:w-32 sm:grid-cols-1 lg:w-36">
-            <div class="skeleton-line h-9 animate-pulse rounded-lg bg-slate-100"></div>
-            <div class="skeleton-line h-9 animate-pulse rounded-lg bg-slate-100"></div>
-          </div>
+          <p
+            class="max-w-2xl text-xs leading-relaxed text-slate-500 sm:text-sm"
+          >
+            Keep all your events organized in one place. Search by event name or
+            category, filter by publication status, and create new experiences
+            whenever you're ready.
+          </p>
         </div>
-      }
-    </div>
 
-  <!-- Empty State -->
-  } @else if (filteredEvents().length === 0) {
-    <div
-      class="events-empty mx-auto mt-6 flex w-full max-w-xl flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center animate-enter sm:mt-8 sm:px-8 sm:py-14"
-    >
-      <div
-        class="events-empty__icon mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-50 text-violet-600 sm:h-20 sm:w-20"
-      >
-        <mat-icon class="!text-3xl sm:!text-4xl">event_busy</mat-icon>
-      </div>
-
-      <h3 class="text-lg font-bold text-slate-800 sm:text-xl">
-        No matching events found
-      </h3>
-
-      <p class="mt-2 max-w-sm text-sm leading-6 text-slate-500">
-        Create a new event or adjust your search filter.
-      </p>
-
-      <a
-        routerLink="/events/new"
-        class="create-event-btn mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] sm:w-fit"
-      >
-        <mat-icon class="shrink-0">add</mat-icon>
-        <span>Create Event</span>
-      </a>
-    </div>
-
-  <!-- Events List -->
-  } @else {
-    <div class="events-list mt-5 flex w-full min-w-0 flex-col gap-4 sm:mt-6 sm:gap-5">
-
-      @for (ev of filteredEvents(); track ev.id) {
-        <article
-          class="event-card flex min-w-0 flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:border-violet-200 hover:shadow-md sm:p-5 lg:flex-row lg:items-center lg:gap-5 lg:p-5 animate-enter"
+        <!-- Search, Filters & Create -->
+        <div
+          class="flex w-full min-w-0 flex-col gap-4 sm:gap-5 lg:flex-row lg:items-center lg:justify-between"
         >
-
-          <!-- Event Information -->
           <div
-            class="event-card__main flex min-w-0 w-full flex-col gap-4 sm:flex-row sm:items-start lg:flex-1"
+            class="flex min-w-0 w-full flex-col gap-3 sm:gap-4 md:flex-row md:items-center lg:flex-1"
           >
+            <!-- Search -->
+            <div
+              class="flex min-w-0 w-full items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 py-3 shadow-sm transition-all duration-200 focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-100 md:max-w-md lg:max-w-lg"
+            >
+              <mat-icon class="shrink-0 text-slate-400">search</mat-icon>
 
-            @if (ev.bannerUrl) {
-              <img
-                [src]="ev.bannerUrl"
-                [alt]="ev.name"
-                referrerpolicy="no-referrer"
-                class="event-card__image h-44 w-full shrink-0 rounded-xl border border-slate-100 bg-slate-50 object-cover sm:h-28 sm:w-36 md:h-32 md:w-40 lg:h-28 lg:w-36 xl:h-32 xl:w-44"
+              <input
+                type="search"
+                [value]="searchQuery()"
+                (input)="searchQuery.set($any($event.target).value)"
+                placeholder="Search events by name or category..."
+                aria-label="Search events by name or category"
+                class="w-full min-w-0 border-0 bg-transparent text-sm text-slate-700 outline-none placeholder:text-slate-400 focus:ring-0"
               />
-            }
+            </div>
 
-            <div class="event-card__content flex min-w-0 flex-1 flex-col gap-3">
-
-              <!-- Event Meta -->
-              <div
-                class="event-card__meta flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2 text-xs sm:text-sm"
-              >
-                <span class="event-category inline-flex min-w-0 items-center gap-1.5 font-medium text-violet-700">
-                  <mat-icon class="shrink-0 !text-base">category</mat-icon>
-                  <span class="break-words">{{ ev.category }}</span>
-                </span>
-
-                <span class="meta-separator hidden text-slate-300 sm:inline">·</span>
-
-                <span class="event-date inline-flex min-w-0 items-center gap-1.5 text-slate-500">
-                  <mat-icon class="shrink-0 !text-base">calendar_today</mat-icon>
-                  <span class="break-words">
-                    {{ ev.eventDate }} {{ ev.startTime }}–{{ ev.endTime }}
-                  </span>
-                </span>
-
-                <span class="meta-separator hidden text-slate-300 sm:inline">·</span>
-
-                <span
-                  class="event-status inline-flex max-w-full items-center rounded-full px-2.5 py-1 text-xs font-semibold capitalize"
-                  [class.status-published]="ev.publicationStatus === 'published'"
-                  [class.status-draft]="ev.publicationStatus === 'draft'"
+            <!-- Status Filters -->
+            <div
+              class="flex w-full min-w-0 gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-1 sm:w-fit sm:max-w-full"
+              role="group"
+              aria-label="Filter events by status"
+            >
+              @for (
+                tab of ["all", "published", "draft", "unpublished"];
+                track tab
+              ) {
+                <button
+                  type="button"
+                  (click)="statusFilter.set(tab)"
+                  [class.active]="statusFilter() === tab"
+                  [attr.aria-pressed]="statusFilter() === tab"
+                  class="status-filter-btn shrink-0 rounded-lg px-3 py-2 text-xs font-semibold capitalize transition-all duration-200 hover:bg-white hover:text-violet-700 hover:shadow-sm active:scale-[0.97] sm:px-4 sm:text-sm"
                 >
-                  {{ ev.publicationStatus.replace('_', ' ') }}
-                </span>
-              </div>
-
-              <!-- Event Name -->
-              <h3
-                class="event-card__title min-w-0 break-words text-base font-bold leading-snug text-slate-900 sm:text-lg lg:text-xl"
-              >
-                {{ ev.name }}
-              </h3>
-
-              <!-- Event Footer -->
-              <div
-                class="event-card__footer flex min-w-0 flex-col items-start gap-2 text-xs text-slate-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 sm:text-sm"
-              >
-                <span class="event-slug inline-flex min-w-0 max-w-full items-start gap-1.5">
-                  <mat-icon class="shrink-0 !text-base">link</mat-icon>
-                  <span class="min-w-0 break-all">/event/{{ ev.slug }}</span>
-                </span>
-
-                <span class="event-seats inline-flex min-w-0 items-center gap-1.5">
-                  <mat-icon class="shrink-0 !text-base">groups</mat-icon>
-                  <span class="break-words">
-                    {{ ev.confirmedRegistrations }} / {{ ev.maxRegistrations }} seats
-                  </span>
-                </span>
-              </div>
-
+                  {{ tab }}
+                </button>
+              }
             </div>
           </div>
 
-          <!-- Event Actions -->
-          <div
-            class="event-card__actions grid w-full min-w-0 grid-cols-2 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-3 sm:gap-2.5 lg:w-auto lg:min-w-[260px] lg:max-w-[360px] lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 xl:min-w-[340px] xl:grid-cols-3"
+          <!-- Create Event -->
+          <a
+            routerLink="/events/new"
+            class="create-event-btn inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] sm:w-fit"
           >
+            <mat-icon class="shrink-0">add</mat-icon>
+            <span>Create New Event</span>
+          </a>
+        </div>
+      </section>
 
-            <a
-              [routerLink]="['/events', ev.id, 'edit']"
-              class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
-            >
-              <mat-icon class="shrink-0 !text-base">edit</mat-icon>
-              <span>Details</span>
-            </a>
-
-            <a
-              [routerLink]="['/events', ev.id, 'page-builder']"
-              class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
-            >
-              <mat-icon class="shrink-0 !text-base">web</mat-icon>
-              <span class="truncate">Page Builder</span>
-            </a>
-
-            <a
-              [routerLink]="['/events', ev.id, 'form-builder']"
-              class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
-            >
-              <mat-icon class="shrink-0 !text-base">dynamic_form</mat-icon>
-              <span class="truncate">Form Builder</span>
-            </a>
-
-            <a
-              [routerLink]="['/events', ev.id, 'tickets']"
-              class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
-            >
-              <mat-icon class="shrink-0 !text-base">confirmation_number</mat-icon>
-              <span>Tickets</span>
-            </a>
-
-            <a
-              [routerLink]="['/events', ev.id, 'manage']"
-              class="event-action-btn event-action-btn--primary col-span-2 inline-flex min-h-10 min-w-0 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] sm:col-span-1 sm:text-sm"
-            >
-              <span>Manage</span>
-              <mat-icon class="shrink-0 !text-base">arrow_forward</mat-icon>
-            </a>
-
-          </div>
-
-        </article>
+      <!-- Error Message -->
+      @if (errorMessage()) {
+        <div
+          class="events-error mt-4 flex min-w-0 items-start gap-3 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700 animate-enter sm:mt-5 sm:p-4"
+          role="alert"
+        >
+          <mat-icon class="shrink-0">error_outline</mat-icon>
+          <span class="min-w-0 break-words">{{ errorMessage() }}</span>
+        </div>
       }
 
-    </div>
-  }
+      <!-- Loading Skeleton -->
+      @if (loading()) {
+        <div
+          class="events-list mt-5 flex w-full min-w-0 flex-col gap-4 sm:mt-6"
+        >
+          @for (n of [1, 2, 3]; track n) {
+            <div
+              class="event-skeleton flex min-w-0 flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:p-5 lg:gap-5"
+            >
+              <div
+                class="skeleton-image h-40 w-full shrink-0 animate-pulse rounded-xl bg-slate-100 sm:h-28 sm:w-36 lg:h-32 lg:w-40"
+              ></div>
 
-</app-workspace-shell>
+              <div class="skeleton-content flex min-w-0 flex-1 flex-col gap-3">
+                <div
+                  class="skeleton-line skeleton-small h-3 w-24 max-w-full animate-pulse rounded bg-slate-100"
+                ></div>
+                <div
+                  class="skeleton-line skeleton-title h-6 w-3/4 max-w-full animate-pulse rounded bg-slate-100"
+                ></div>
+                <div
+                  class="skeleton-line skeleton-medium h-4 w-1/2 max-w-full animate-pulse rounded bg-slate-100"
+                ></div>
+              </div>
 
+              <div
+                class="skeleton-actions grid w-full grid-cols-2 gap-2 sm:w-32 sm:grid-cols-1 lg:w-36"
+              >
+                <div
+                  class="skeleton-line h-9 animate-pulse rounded-lg bg-slate-100"
+                ></div>
+                <div
+                  class="skeleton-line h-9 animate-pulse rounded-lg bg-slate-100"
+                ></div>
+              </div>
+            </div>
+          }
+        </div>
 
+        <!-- Empty State -->
+      } @else if (filteredEvents().length === 0) {
+        <div
+          class="events-empty mx-auto mt-6 flex w-full max-w-xl flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center animate-enter sm:mt-8 sm:px-8 sm:py-14"
+        >
+          <div
+            class="events-empty__icon mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-violet-50 text-violet-600 sm:h-20 sm:w-20"
+          >
+            <mat-icon class="!text-3xl sm:!text-4xl">event_busy</mat-icon>
+          </div>
+
+          <h3 class="text-lg font-bold text-slate-800 sm:text-xl">
+            No matching events found
+          </h3>
+
+          <p class="mt-2 max-w-sm text-sm leading-6 text-slate-500">
+            Create a new event or adjust your search filter.
+          </p>
+
+          <a
+            routerLink="/events/new"
+            class="create-event-btn mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98] sm:w-fit"
+          >
+            <mat-icon class="shrink-0">add</mat-icon>
+            <span>Create Event</span>
+          </a>
+        </div>
+
+        <!-- Events List -->
+      } @else {
+        <div
+          class="events-list mt-5 flex w-full min-w-0 flex-col gap-4 sm:mt-6 sm:gap-5"
+        >
+          @for (ev of filteredEvents(); track ev.id) {
+            <article
+              class="event-card flex min-w-0 flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:border-violet-200 hover:shadow-md sm:p-5 lg:flex-row lg:items-center lg:gap-5 lg:p-5 animate-enter"
+            >
+              <!-- Event Information -->
+              <div
+                class="event-card__main flex min-w-0 w-full flex-col gap-4 sm:flex-row sm:items-start lg:flex-1"
+              >
+                @if (ev.bannerUrl) {
+                  <img
+                    [src]="ev.bannerUrl"
+                    [alt]="ev.name"
+                    referrerpolicy="no-referrer"
+                    class="event-card__image h-44 w-full shrink-0 rounded-xl border border-slate-100 bg-slate-50 object-cover sm:h-28 sm:w-36 md:h-32 md:w-40 lg:h-28 lg:w-36 xl:h-32 xl:w-44"
+                  />
+                }
+
+                <div
+                  class="event-card__content flex min-w-0 flex-1 flex-col gap-3"
+                >
+                  <!-- Event Meta -->
+                  <div
+                    class="event-card__meta flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2 text-xs sm:text-sm"
+                  >
+                    <span
+                      class="event-category inline-flex min-w-0 items-center gap-1.5 font-medium text-violet-700"
+                    >
+                      <mat-icon class="shrink-0 !text-base">category</mat-icon>
+                      <span class="break-words">{{ ev.category }}</span>
+                    </span>
+
+                    <span class="meta-separator hidden text-slate-300 sm:inline"
+                      >·</span
+                    >
+
+                    <span
+                      class="event-date inline-flex min-w-0 items-center gap-1.5 text-slate-500"
+                    >
+                      <mat-icon class="shrink-0 !text-base"
+                        >calendar_today</mat-icon
+                      >
+                      <span class="break-words">
+                        {{ ev.eventDate }} {{ ev.startTime }}–{{ ev.endTime }}
+                      </span>
+                    </span>
+
+                    <span class="meta-separator hidden text-slate-300 sm:inline"
+                      >·</span
+                    >
+
+                    <span
+                      class="event-status inline-flex max-w-full items-center rounded-full px-2.5 py-1 text-xs font-semibold capitalize"
+                      [class.status-published]="
+                        ev.publicationStatus === 'published'
+                      "
+                      [class.status-draft]="ev.publicationStatus === 'draft'"
+                    >
+                      {{ ev.publicationStatus.replace("_", " ") }}
+                    </span>
+                  </div>
+
+                  <!-- Event Name -->
+                  <h3
+                    class="event-card__title min-w-0 break-words text-base font-bold leading-snug text-slate-900 sm:text-lg lg:text-xl"
+                  >
+                    {{ ev.name }}
+                  </h3>
+
+                  <!-- Event Footer -->
+                  <div
+                    class="event-card__footer flex min-w-0 flex-col items-start gap-2 text-xs text-slate-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 sm:text-sm"
+                  >
+                    <span
+                      class="event-slug inline-flex min-w-0 max-w-full items-start gap-1.5"
+                    >
+                      <mat-icon class="shrink-0 !text-base">link</mat-icon>
+                      <span class="min-w-0 break-all"
+                        >/event/{{ ev.slug }}</span
+                      >
+                    </span>
+
+                    <span
+                      class="event-seats inline-flex min-w-0 items-center gap-1.5"
+                    >
+                      <mat-icon class="shrink-0 !text-base">groups</mat-icon>
+                      <span class="break-words">
+                        {{ ev.confirmedRegistrations }} /
+                        {{ ev.maxRegistrations }} seats
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Event Actions -->
+              <div
+                class="event-card__actions grid w-full min-w-0 grid-cols-2 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-3 sm:gap-2.5 lg:w-auto lg:min-w-[260px] lg:max-w-[360px] lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 xl:min-w-[340px] xl:grid-cols-3"
+              >
+                <a
+                  [routerLink]="['/events', ev.id, 'edit']"
+                  class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
+                >
+                  <mat-icon class="shrink-0 !text-base">edit</mat-icon>
+                  <span>Details</span>
+                </a>
+
+                <a
+                  [routerLink]="['/events', ev.id, 'page-builder']"
+                  class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
+                >
+                  <mat-icon class="shrink-0 !text-base">web</mat-icon>
+                  <span class="truncate">Page Builder</span>
+                </a>
+
+                <a
+                  [routerLink]="['/events', ev.id, 'form-builder']"
+                  class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
+                >
+                  <mat-icon class="shrink-0 !text-base">dynamic_form</mat-icon>
+                  <span class="truncate">Form Builder</span>
+                </a>
+
+                <a
+                  [routerLink]="['/events', ev.id, 'tickets']"
+                  class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
+                >
+                  <mat-icon class="shrink-0 !text-base"
+                    >confirmation_number</mat-icon
+                  >
+                  <span>Tickets</span>
+                </a>
+
+                <a
+                  [routerLink]="['/events', ev.id, 'manage']"
+                  class="event-action-btn event-action-btn--primary col-span-2 inline-flex min-h-10 min-w-0 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] sm:col-span-1 sm:text-sm"
+                >
+                  <span>Manage</span>
+                  <mat-icon class="shrink-0 !text-base">arrow_forward</mat-icon>
+                </a>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </app-workspace-shell>
   `,
 })
 export class EventsList implements OnInit {
   private readonly api = inject(ApiClient);
 
   protected readonly loading = signal(true);
-  protected readonly errorMessage = signal('');
+  protected readonly errorMessage = signal("");
   protected readonly events = signal<EventRecord[]>([]);
-  protected readonly searchQuery = signal('');
-  protected readonly statusFilter = signal<string>('all');
+  protected readonly searchQuery = signal("");
+  protected readonly statusFilter = signal<string>("all");
 
   protected readonly filteredEvents = computed(() => {
     const q = this.searchQuery().trim().toLowerCase();
     const st = this.statusFilter();
     return this.events().filter((ev) => {
-      if (st !== 'all' && ev.publicationStatus !== st) return false;
+      if (st !== "all" && ev.publicationStatus !== st) return false;
       if (!q) return true;
-      return ev.name.toLowerCase().includes(q) || ev.category.toLowerCase().includes(q);
+      return (
+        ev.name.toLowerCase().includes(q) ||
+        ev.category.toLowerCase().includes(q)
+      );
     });
   });
 

@@ -135,38 +135,68 @@ const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
 
             <section class="w-full min-w-0 space-y-5 sm:space-y-6 lg:space-y-7">
               <!-- SECTION HEADER -->
+              <!-- FORM INTRODUCTION -->
               <div
-                class="group flex min-w-0 items-start gap-3 sm:gap-4
-           border-b border-slate-100 pb-4 sm:pb-5
-           transition-colors duration-300 hover:border-violet-100"
+                class="relative min-w-0 overflow-hidden rounded-2xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-indigo-50/60 p-4 sm:p-5 lg:p-6"
               >
                 <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center
-             rounded-xl bg-violet-50 text-violet-600
-             ring-1 ring-violet-100
-             transition-all duration-300 ease-out
-             group-hover:scale-110 group-hover:rotate-3
-             group-hover:bg-violet-100 group-hover:shadow-md
-             sm:h-12 sm:w-12 sm:rounded-2xl"
+                  class="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-violet-200/30 blur-3xl"
+                ></div>
+
+                <div
+                  class="relative flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <mat-icon class="!text-xl sm:!text-2xl">event</mat-icon>
-                </div>
+                  <div class="min-w-0">
+                    <span
+                      class="inline-flex items-center gap-1.5 rounded-full border border-violet-100 bg-white/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-violet-700 sm:text-xs"
+                    >
+                      <mat-icon class="!h-4 !w-4 !text-sm"
+                        >auto_awesome</mat-icon
+                      >
+                      Event setup workspace
+                    </span>
 
-                <div class="min-w-0 flex-1">
-                  <h3
-                    class="text-base font-bold leading-snug text-slate-900
-               transition-colors duration-200
-               group-hover:text-violet-700
-               sm:text-lg lg:text-xl"
-                  >
-                    Basic Event Information
-                  </h3>
+                    <h2
+                      class="mt-3 text-xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-2xl lg:text-3xl"
+                    >
+                      Create an event worth attending.
+                    </h2>
 
-                  <p
-                    class="mt-1 text-xs leading-relaxed text-slate-500 sm:text-sm"
-                  >
-                    Add the essential information about your event.
-                  </p>
+                    <p
+                      class="mt-2 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm"
+                    >
+                      Bring your event to life with clear information, a
+                      well-planned schedule, organizer details and engaging
+                      visual assets. Complete each section before saving your
+                      event.
+                    </p>
+                  </div>
+
+                  <div class="grid shrink-0 grid-cols-2 gap-2 sm:w-48">
+                    <div
+                      class="rounded-xl border border-white bg-white/80 p-3 shadow-sm"
+                    >
+                      <mat-icon class="text-violet-600">edit_calendar</mat-icon>
+                      <p class="mt-1 text-xs font-bold text-slate-800">
+                        Event details
+                      </p>
+                      <p class="mt-0.5 text-[10px] text-slate-500">
+                        Information
+                      </p>
+                    </div>
+
+                    <div
+                      class="rounded-xl border border-white bg-white/80 p-3 shadow-sm"
+                    >
+                      <mat-icon class="text-violet-600">perm_media</mat-icon>
+                      <p class="mt-1 text-xs font-bold text-slate-800">
+                        Media assets
+                      </p>
+                      <p class="mt-0.5 text-[10px] text-slate-500">
+                        Visual identity
+                      </p>
+                    </div>
+                  </div>
                 </div>
               </div>
 
