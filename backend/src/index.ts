@@ -1,14 +1,17 @@
+
 /**
- * FILE: Barrel export of all models.
+ * FILE: Barrel export of all database models.
+ * PURPOSE: Provides a central export for model imports.
  */
-export * from './organization.js';
-export * from './event.js';
-export * from './landingPage.js';
-export * from './registrationForm.js';
-export * from './ticketCategory.js';
-export * from './registration.js';
-export * from './admin.js';
-export * from './upload.js';
-export * from './contactMessage.js';
-export * from './eventReport.js';
-export * from './otpChallenge.js';
+
+export * from './models/organization.js';
+export * from './models/event.js';
+export * from './models/landingPage.js';
+export * from './models/registrationForm.js';
+export * from './models/ticketCategory.js';
+export * from './models/registration.js';
+export * from './models/admin.js';
+export * from './models/upload.js';
+export * from './models/contactMessage.js';
+export * from './models/eventReport.js';
+export * from './models/otpChallenge.js';
