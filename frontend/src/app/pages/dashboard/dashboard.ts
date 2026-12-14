@@ -566,7 +566,7 @@ import type {
           <div
             class="relative flex min-w-0 flex-col gap-4 min-[600px]:flex-row min-[600px]:items-center min-[600px]:justify-between"
           >
-            <!-- Title -->
+            <!-- TITLE -->
             <div class="min-w-0">
               <div
                 class="mb-2 inline-flex items-center gap-2 rounded-full border border-violet-100 bg-violet-50 px-2.5 py-1"
@@ -590,9 +590,10 @@ import type {
               <p
                 class="mt-1.5 max-w-xl text-xs leading-5 text-slate-500 sm:text-sm sm:leading-6"
               >
-                Manage your event portfolio, customize landing pages, monitor
-                participant registrations and control event operations from one
-                place.
+                Manage your entire event portfolio from one centralized
+                workspace. Create engaging event pages, monitor registration
+                activity, organize participants, and keep your event operations
+                running smoothly.
               </p>
 
               <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -613,10 +614,19 @@ import type {
                   >
                   Event operations
                 </span>
+
+                <span
+                  class="inline-flex items-center gap-1.5 text-[10px] font-medium text-slate-500 sm:text-xs"
+                >
+                  <mat-icon class="!h-4 !w-4 !text-sm text-indigo-500"
+                    >analytics</mat-icon
+                  >
+                  Registration tracking
+                </span>
               </div>
             </div>
 
-            <!-- Create Event -->
+            <!-- CREATE EVENT -->
             <a
               routerLink="/events/new"
               class="group/create relative inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-violet-200/70 transition-all duration-300 hover:-translate-y-0.5 hover:from-violet-700 hover:to-indigo-700 hover:shadow-lg active:scale-[0.98] min-[600px]:w-auto sm:px-5 sm:py-3 sm:text-sm"
@@ -636,6 +646,68 @@ import type {
           </div>
         </div>
 
+        <!-- WORKSPACE GUIDANCE -->
+        <div
+          class="grid grid-cols-1 gap-3 border-b border-slate-100 bg-white p-3 sm:grid-cols-3 sm:p-4 md:p-5"
+        >
+          <div
+            class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+          >
+            <div
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-600"
+            >
+              <mat-icon>edit_calendar</mat-icon>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 sm:text-sm">
+                Create & Customize
+              </p>
+              <p class="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">
+                Set up event details, design your landing page, and prepare
+                registration options.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+          >
+            <div
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600"
+            >
+              <mat-icon>groups</mat-icon>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 sm:text-sm">
+                Track Registrations
+              </p>
+              <p class="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">
+                Monitor confirmed participants and follow registration progress
+                against event capacity.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+          >
+            <div
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600"
+            >
+              <mat-icon>settings_suggest</mat-icon>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 sm:text-sm">
+                Manage Operations
+              </p>
+              <p class="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">
+                Access event settings and participant management tools from each
+                event workspace.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <!-- FILTER TABS -->
         <div
           class="border-b border-slate-100 bg-white px-3 py-3 sm:px-4 md:px-5 sm:py-4"
@@ -647,8 +719,9 @@ import type {
               <p class="text-xs font-bold text-slate-800 sm:text-sm">
                 Event Schedule
               </p>
-              <p class="mt-0.5 text-[10px] text-slate-400 sm:text-xs">
-                Switch between your upcoming and completed events.
+              <p class="mt-0.5 text-[10px] leading-5 text-slate-400 sm:text-xs">
+                Organize your events by schedule and quickly switch between
+                planned activities and previously scheduled events.
               </p>
             </div>
 
@@ -707,6 +780,13 @@ import type {
         <!-- EVENTS LOADING -->
         @if (loading()) {
           <div class="space-y-3 p-3 sm:space-y-4 sm:p-4 md:p-5">
+            <div class="space-y-1">
+              <div class="h-4 w-40 animate-pulse rounded bg-slate-100"></div>
+              <div
+                class="h-3 w-64 max-w-full animate-pulse rounded bg-slate-100"
+              ></div>
+            </div>
+
             @for (item of [1, 2, 3]; track item) {
               <div
                 class="overflow-hidden rounded-xl border border-slate-100 bg-white p-3 shadow-sm animate-pulse sm:rounded-2xl sm:p-5"
@@ -751,9 +831,9 @@ import type {
                 <mat-icon class="!h-3.5 !w-3.5 !text-sm text-slate-500"
                   >info_outline</mat-icon
                 >
-                <span class="text-[10px] font-semibold text-slate-600">
-                  Event workspace
-                </span>
+                <span class="text-[10px] font-semibold text-slate-600"
+                  >Event workspace</span
+                >
               </div>
 
               <h3
@@ -771,8 +851,8 @@ import type {
               >
                 {{
                   period() === "upcoming"
-                    ? "You don't have any upcoming events in your workspace. Start planning your next event and bring your audience together."
-                    : "Your completed events will appear here. Once an event has passed, you can review its information and manage its details."
+                    ? "You don't have any upcoming events in your workspace. Start planning your next event, configure its registration experience, and bring your audience together."
+                    : "Your completed events will appear here. Use this section to revisit previous event information and access their management details."
                 }}
               </p>
 
@@ -810,6 +890,24 @@ import type {
             </div>
           </div>
         } @else {
+          <!-- EVENT LIST INTRO -->
+          <div
+            class="border-b border-slate-100 bg-white px-3 py-4 sm:px-4 md:px-5"
+          >
+            <div class="flex flex-col gap-1">
+              <h3 class="text-sm font-bold text-slate-800 sm:text-base">
+                Your Event Portfolio
+              </h3>
+              <p
+                class="max-w-2xl text-[11px] leading-5 text-slate-500 sm:text-xs"
+              >
+                Review your event schedules, publication status, and
+                registration capacity. Select an event to customize its public
+                page or access its management workspace.
+              </p>
+            </div>
+          </div>
+
           <!-- EVENT LIST -->
           <div class="divide-y divide-slate-100">
             @for (ev of displayedEvents(); track ev.id) {
@@ -821,7 +919,7 @@ import type {
                 >
                   <!-- EVENT INFORMATION -->
                   <div class="min-w-0 flex-1">
-                    <!-- Event Badges -->
+                    <!-- EVENT BADGES -->
                     <div class="mb-3 flex flex-wrap items-center gap-2">
                       <span
                         class="inline-flex items-center rounded-lg bg-violet-50 px-2.5 py-1 text-[10px] font-bold text-violet-700 transition-colors duration-300 group-hover:bg-violet-100 sm:text-[11px]"
@@ -865,7 +963,7 @@ import type {
                       </span>
                     </div>
 
-                    <!-- Event Name -->
+                    <!-- EVENT NAME -->
                     <a
                       [routerLink]="['/events', ev.id, 'manage']"
                       class="block break-words text-sm font-extrabold leading-6 text-slate-900 transition-colors duration-300 hover:text-violet-700 sm:text-base lg:text-lg"
@@ -937,6 +1035,11 @@ import type {
                           }}% capacity
                         </span>
                       </div>
+
+                      <p class="mt-2 text-[10px] leading-4 text-slate-400">
+                        Monitor confirmed sign-ups against the maximum
+                        registration limit configured for this event.
+                      </p>
                     </div>
 
                     <!-- EVENT MANAGEMENT FEATURES -->
@@ -974,31 +1077,45 @@ import type {
                   <div
                     class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:shrink-0 xl:flex-col"
                   >
-                    <a
-                      [routerLink]="['/events', ev.id, 'page-builder']"
-                      class="group/btn inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-violet-200 bg-white px-2.5 py-2.5 text-[10px] font-bold text-violet-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-300 hover:bg-violet-50 hover:shadow-sm active:scale-95 sm:rounded-xl sm:px-4 sm:text-xs"
-                    >
-                      <mat-icon
-                        class="!h-4 !w-4 !text-base transition-transform duration-300 group-hover/btn:scale-110"
-                        >web</mat-icon
+                    <div class="flex min-w-0 flex-col gap-1">
+                      <a
+                        [routerLink]="['/events', ev.id, 'page-builder']"
+                        class="group/btn inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-violet-200 bg-white px-2.5 py-2.5 text-[10px] font-bold text-violet-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-violet-300 hover:bg-violet-50 hover:shadow-sm active:scale-95 sm:rounded-xl sm:px-4 sm:text-xs"
                       >
-                      <span class="truncate">Page Builder</span>
-                    </a>
+                        <mat-icon
+                          class="!h-4 !w-4 !text-base transition-transform duration-300 group-hover/btn:scale-110"
+                          >web</mat-icon
+                        >
+                        <span class="truncate">Page Builder</span>
+                      </a>
+                      <p
+                        class="hidden text-center text-[10px] leading-4 text-slate-400 xl:block"
+                      >
+                        Design your event page
+                      </p>
+                    </div>
 
-                    <a
-                      [routerLink]="['/events', ev.id, 'manage']"
-                      class="group/btn inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg bg-violet-600 px-2.5 py-2.5 text-[10px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-md active:scale-95 sm:rounded-xl sm:px-4 sm:text-xs"
-                    >
-                      <mat-icon
-                        class="!h-4 !w-4 !text-base transition-transform duration-300 group-hover/btn:rotate-12"
-                        >settings</mat-icon
+                    <div class="flex min-w-0 flex-col gap-1">
+                      <a
+                        [routerLink]="['/events', ev.id, 'manage']"
+                        class="group/btn inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-lg bg-violet-600 px-2.5 py-2.5 text-[10px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-violet-700 hover:shadow-md active:scale-95 sm:rounded-xl sm:px-4 sm:text-xs"
                       >
-                      <span>Manage</span>
-                      <mat-icon
-                        class="hidden !h-4 !w-4 !text-base transition-transform duration-300 group-hover/btn:translate-x-1 sm:block"
-                        >arrow_forward</mat-icon
+                        <mat-icon
+                          class="!h-4 !w-4 !text-base transition-transform duration-300 group-hover/btn:rotate-12"
+                          >settings</mat-icon
+                        >
+                        <span>Manage</span>
+                        <mat-icon
+                          class="hidden !h-4 !w-4 !text-base transition-transform duration-300 group-hover/btn:translate-x-1 sm:block"
+                          >arrow_forward</mat-icon
+                        >
+                      </a>
+                      <p
+                        class="hidden text-center text-[10px] leading-4 text-slate-400 xl:block"
                       >
-                    </a>
+                        Manage event operations
+                      </p>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -1010,10 +1127,19 @@ import type {
         <div
           class="flex flex-col gap-2 border-t border-slate-100 bg-slate-50/70 px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
         >
-          <p class="text-[10px] leading-5 text-slate-500 sm:text-xs">
-            Manage your event content, registration settings and participant
-            experience.
-          </p>
+          <div>
+            <p
+              class="text-[10px] font-semibold leading-5 text-slate-600 sm:text-xs"
+            >
+              Your central workspace for planning, publishing, and managing
+              events.
+            </p>
+            <p class="text-[10px] leading-4 text-slate-400 sm:text-[11px]">
+              Keep event information and registration capacity up to date for a
+              smooth attendee experience.
+            </p>
+          </div>
+
           <span
             class="inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 sm:text-xs"
           >
@@ -1054,17 +1180,81 @@ import type {
               </span>
             </div>
             <p class="mt-1 text-xs leading-5 text-slate-500 sm:text-sm">
-              Latest participant registrations across your events.
+              Track incoming participants, review ticket selections, and monitor
+              the latest registration activity across your events.
             </p>
+          </div>
+        </div>
+
+        <!-- INTRODUCTION -->
+        <div
+          class="grid grid-cols-1 gap-3 border-b border-slate-100 p-4 sm:grid-cols-3 sm:p-5"
+        >
+          <div
+            class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+          >
+            <mat-icon class="mt-0.5 shrink-0 text-lg text-violet-600"
+              >person_search</mat-icon
+            >
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 sm:text-sm">
+                Participant Details
+              </p>
+              <p class="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">
+                Review attendee names and contact information for each
+                registration.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+          >
+            <mat-icon class="mt-0.5 shrink-0 text-lg text-violet-600"
+              >confirmation_number</mat-icon
+            >
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 sm:text-sm">
+                Ticket Information
+              </p>
+              <p class="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">
+                Identify registration codes and the ticket categories selected
+                by participants.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3"
+          >
+            <mat-icon class="mt-0.5 shrink-0 text-lg text-violet-600"
+              >event_available</mat-icon
+            >
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800 sm:text-sm">
+                Event Activity
+              </p>
+              <p class="mt-1 text-[11px] leading-5 text-slate-500 sm:text-xs">
+                Keep track of which events are receiving registrations and when
+                attendees signed up.
+              </p>
+            </div>
           </div>
         </div>
 
         <!-- LOADING STATE -->
         @if (loading()) {
-          <div class="space-y-3 p-4 sm:p-5 animate-pulse">
+          <div class="space-y-3 p-4 sm:p-5">
+            <div class="mb-3 space-y-1">
+              <div class="h-4 w-40 animate-pulse rounded bg-slate-100"></div>
+              <div
+                class="h-3 w-64 max-w-full animate-pulse rounded bg-slate-100"
+              ></div>
+            </div>
+
             @for (item of [1, 2, 3]; track item) {
               <div
-                class="flex items-center gap-3 rounded-xl border border-slate-100 p-3 sm:p-4"
+                class="flex animate-pulse items-center gap-3 rounded-xl border border-slate-100 p-3 sm:p-4"
               >
                 <div class="h-10 w-10 shrink-0 rounded-xl bg-slate-100"></div>
                 <div class="min-w-0 flex-1 space-y-2">
@@ -1089,13 +1279,42 @@ import type {
             </h3>
 
             <p
-              class="mx-auto mt-2 max-w-sm text-xs leading-5 text-slate-500 sm:text-sm"
+              class="mx-auto mt-2 max-w-md text-xs leading-6 text-slate-500 sm:text-sm"
             >
-              Registrations will appear here as visitors sign up for your
-              events.
+              Your registration activity will appear here as people discover
+              your events and complete their sign-up process. Once someone
+              registers, you can review their contact details, ticket category,
+              and registration reference from this section.
             </p>
+
+            <div
+              class="mx-auto mt-5 flex max-w-sm items-start gap-2 rounded-xl border border-violet-100 bg-violet-50/60 p-3 text-left"
+            >
+              <mat-icon class="mt-0.5 shrink-0 text-lg text-violet-600"
+                >lightbulb</mat-icon
+              >
+              <p class="text-[11px] leading-5 text-violet-800 sm:text-xs">
+                <span class="font-bold">Organizer tip:</span>
+                Make sure your event information, registration details, and
+                ticket availability are up to date before sharing your event.
+              </p>
+            </div>
           </div>
         } @else {
+          <!-- REGISTRATION LIST INTRO -->
+          <div
+            class="flex flex-col gap-1 border-b border-slate-100 px-4 py-4 sm:px-5"
+          >
+            <h3 class="text-sm font-bold text-slate-800">
+              Participant Activity Overview
+            </h3>
+            <p class="text-xs leading-5 text-slate-500 sm:text-sm">
+              The following records show your latest registrations, including
+              participant details, event information, ticket selections, and
+              registration dates.
+            </p>
+          </div>
+
           <!-- MOBILE AND TABLET CARDS -->
           <div class="divide-y divide-slate-100 lg:hidden">
             @for (reg of recentRegistrations(); track reg.id) {
@@ -1118,6 +1337,9 @@ import type {
                     </p>
                     <p class="mt-1 break-all text-xs leading-5 text-slate-500">
                       {{ reg.participantEmail }}
+                    </p>
+                    <p class="mt-1 text-[10px] font-medium text-slate-400">
+                      Registered participant
                     </p>
                   </div>
 
@@ -1144,6 +1366,9 @@ import type {
                     >
                       {{ reg.eventName }}
                     </a>
+                    <p class="mt-1 text-[10px] leading-4 text-slate-400">
+                      Open event management
+                    </p>
                   </div>
 
                   <div class="min-w-0">
@@ -1156,6 +1381,9 @@ import type {
                       class="break-words text-xs font-semibold leading-5 text-slate-700 sm:text-sm"
                     >
                       {{ reg.ticketCategoryName }}
+                    </p>
+                    <p class="mt-1 text-[10px] leading-4 text-slate-400">
+                      Selected registration ticket
                     </p>
                   </div>
 
@@ -1251,12 +1479,23 @@ import type {
 
           <!-- FOOTER -->
           <div
-            class="flex flex-col gap-1 border-t border-slate-100 bg-slate-50/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
+            class="flex flex-col gap-2 border-t border-slate-100 bg-slate-50/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5"
           >
-            <p class="text-[11px] font-medium text-slate-500 sm:text-xs">
-              Showing your latest participant registrations.
-            </p>
-            <span class="text-[11px] font-semibold text-violet-700 sm:text-xs">
+            <div>
+              <p class="text-[11px] font-semibold text-slate-600 sm:text-xs">
+                Showing your latest participant registrations.
+              </p>
+              <p
+                class="mt-1 text-[10px] leading-4 text-slate-400 sm:text-[11px]"
+              >
+                Use the event management link to review the associated event.
+              </p>
+            </div>
+
+            <span
+              class="inline-flex w-fit items-center gap-1.5 rounded-lg border border-violet-100 bg-violet-50 px-2.5 py-1.5 text-[11px] font-bold text-violet-700 sm:text-xs"
+            >
+              <mat-icon class="text-sm">groups</mat-icon>
               {{ recentRegistrations().length }} registrations
             </span>
           </div>

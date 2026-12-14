@@ -201,146 +201,212 @@ import type { EventRecord } from "../../../shared/models";
           class="events-list mt-5 flex w-full min-w-0 flex-col gap-4 sm:mt-6 sm:gap-5"
         >
           @for (ev of filteredEvents(); track ev.id) {
-            <article
-              class="event-card flex min-w-0 flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:border-violet-200 hover:shadow-md sm:p-5 lg:flex-row lg:items-center lg:gap-5 lg:p-5 animate-enter"
-            >
-              <!-- Event Information -->
-              <div
-                class="event-card__main flex min-w-0 w-full flex-col gap-4 sm:flex-row sm:items-start lg:flex-1"
-              >
-                @if (ev.bannerUrl) {
-                  <img
-                    [src]="ev.bannerUrl"
-                    [alt]="ev.name"
-                    referrerpolicy="no-referrer"
-                    class="event-card__image h-44 w-full shrink-0 rounded-xl border border-slate-100 bg-slate-50 object-cover sm:h-28 sm:w-36 md:h-32 md:w-40 lg:h-28 lg:w-36 xl:h-32 xl:w-44"
-                  />
-                }
+            
+<article
+  class="event-card group relative flex min-w-0 flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-3.5 shadow-sm shadow-slate-200/40 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-violet-200 hover:shadow-xl hover:shadow-violet-100/60 motion-reduce:transform-none motion-reduce:transition-none sm:gap-5 sm:rounded-3xl sm:p-5 lg:flex-row lg:items-center lg:gap-5 lg:p-5 xl:gap-6 xl:p-6 animate-enter"
+>
+  <!-- Subtle Cinematic Accent -->
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-violet-500 via-purple-500 to-indigo-500 opacity-80"
+  ></div>
 
-                <div
-                  class="event-card__content flex min-w-0 flex-1 flex-col gap-3"
-                >
-                  <!-- Event Meta -->
-                  <div
-                    class="event-card__meta flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2 text-xs sm:text-sm"
-                  >
-                    <span
-                      class="event-category inline-flex min-w-0 items-center gap-1.5 font-medium text-violet-700"
-                    >
-                      <mat-icon class="shrink-0 !text-base">category</mat-icon>
-                      <span class="break-words">{{ ev.category }}</span>
-                    </span>
+  <!-- Event Information -->
+  <div
+    class="event-card__main flex min-w-0 w-full flex-col gap-4 sm:gap-5 lg:flex-1 lg:flex-row lg:items-center"
+  >
+    <!-- Event Banner -->
+    @if (ev.bannerUrl) {
+      <div
+        class="group/image relative h-40 w-full shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-gradient-to-br from-violet-50 to-slate-100 sm:h-48 lg:h-28 lg:w-36 xl:h-32 xl:w-44"
+      >
+        <img
+          [src]="ev.bannerUrl"
+          [alt]="ev.name"
+          referrerpolicy="no-referrer"
+          class="event-card__image h-full w-full object-cover transition-transform duration-700 ease-out group-hover/image:scale-110 motion-reduce:transition-none"
+        />
 
-                    <span class="meta-separator hidden text-slate-300 sm:inline"
-                      >·</span
-                    >
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent opacity-60"
+        ></div>
+      </div>
+    }
 
-                    <span
-                      class="event-date inline-flex min-w-0 items-center gap-1.5 text-slate-500"
-                    >
-                      <mat-icon class="shrink-0 !text-base"
-                        >calendar_today</mat-icon
-                      >
-                      <span class="break-words">
-                        {{ ev.eventDate }} {{ ev.startTime }}–{{ ev.endTime }}
-                      </span>
-                    </span>
+    <!-- Event Content -->
+    <div
+      class="event-card__content flex min-w-0 flex-1 flex-col gap-3 sm:gap-3.5"
+    >
+      <!-- Event Meta -->
+      <div
+        class="event-card__meta flex min-w-0 flex-wrap items-center gap-x-2 gap-y-2 text-[11px] sm:gap-x-3 sm:text-xs lg:text-sm"
+      >
+        <span
+          class="event-category inline-flex min-w-0 items-center gap-1.5 rounded-lg bg-violet-50 px-2 py-1 font-semibold text-violet-700 ring-1 ring-inset ring-violet-100"
+        >
+          <mat-icon class="shrink-0 !text-[16px] !leading-4">category</mat-icon>
+          <span class="break-words">{{ ev.category }}</span>
+        </span>
 
-                    <span class="meta-separator hidden text-slate-300 sm:inline"
-                      >·</span
-                    >
+        <span class="hidden text-slate-300 sm:inline">•</span>
 
-                    <span
-                      class="event-status inline-flex max-w-full items-center rounded-full px-2.5 py-1 text-xs font-semibold capitalize"
-                      [class.status-published]="
-                        ev.publicationStatus === 'published'
-                      "
-                      [class.status-draft]="ev.publicationStatus === 'draft'"
-                    >
-                      {{ ev.publicationStatus.replace("_", " ") }}
-                    </span>
-                  </div>
+        <span
+          class="event-date inline-flex min-w-0 flex-wrap items-center gap-1.5 text-slate-500"
+        >
+          <mat-icon
+            class="shrink-0 !text-[16px] !leading-4 text-slate-400"
+          >
+            calendar_today
+          </mat-icon>
 
-                  <!-- Event Name -->
-                  <h3
-                    class="event-card__title min-w-0 break-words text-base font-bold leading-snug text-slate-900 sm:text-lg lg:text-xl"
-                  >
-                    {{ ev.name }}
-                  </h3>
+          <span class="break-words">
+            {{ ev.eventDate }} {{ ev.startTime }}–{{ ev.endTime }}
+          </span>
+        </span>
 
-                  <!-- Event Footer -->
-                  <div
-                    class="event-card__footer flex min-w-0 flex-col items-start gap-2 text-xs text-slate-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 sm:text-sm"
-                  >
-                    <span
-                      class="event-slug inline-flex min-w-0 max-w-full items-start gap-1.5"
-                    >
-                      <mat-icon class="shrink-0 !text-base">link</mat-icon>
-                      <span class="min-w-0 break-all"
-                        >/event/{{ ev.slug }}</span
-                      >
-                    </span>
+        <span class="hidden text-slate-300 sm:inline">•</span>
 
-                    <span
-                      class="event-seats inline-flex min-w-0 items-center gap-1.5"
-                    >
-                      <mat-icon class="shrink-0 !text-base">groups</mat-icon>
-                      <span class="break-words">
-                        {{ ev.confirmedRegistrations }} /
-                        {{ ev.maxRegistrations }} seats
-                      </span>
-                    </span>
-                  </div>
-                </div>
-              </div>
+        <span
+          class="event-status inline-flex max-w-full items-center rounded-full px-2.5 py-1 text-[10px] font-bold capitalize tracking-wide ring-1 ring-inset sm:text-xs"
+          [class.status-published]="ev.publicationStatus === 'published'"
+          [class.status-draft]="ev.publicationStatus === 'draft'"
+        >
+          {{ ev.publicationStatus.replace("_", " ") }}
+        </span>
+      </div>
 
-              <!-- Event Actions -->
-              <div
-                class="event-card__actions grid w-full min-w-0 grid-cols-2 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-3 sm:gap-2.5 lg:w-auto lg:min-w-[260px] lg:max-w-[360px] lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 xl:min-w-[340px] xl:grid-cols-3"
-              >
-                <a
-                  [routerLink]="['/events', ev.id, 'edit']"
-                  class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
-                >
-                  <mat-icon class="shrink-0 !text-base">edit</mat-icon>
-                  <span>Details</span>
-                </a>
+      <!-- Event Name -->
+      <h3
+        class="event-card__title min-w-0 break-words text-base font-bold leading-snug tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-violet-800 sm:text-lg lg:text-lg xl:text-xl"
+      >
+        {{ ev.name }}
+      </h3>
 
-                <a
-                  [routerLink]="['/events', ev.id, 'page-builder']"
-                  class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
-                >
-                  <mat-icon class="shrink-0 !text-base">web</mat-icon>
-                  <span class="truncate">Page Builder</span>
-                </a>
+      <!-- Event Description -->
+      <div class="event-card__description flex min-w-0 items-start gap-2">
+        <div
+          class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600 ring-1 ring-inset ring-violet-100"
+        >
+          <mat-icon class="!text-[15px] !leading-4">
+            description
+          </mat-icon>
+        </div>
 
-                <a
-                  [routerLink]="['/events', ev.id, 'form-builder']"
-                  class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
-                >
-                  <mat-icon class="shrink-0 !text-base">dynamic_form</mat-icon>
-                  <span class="truncate">Form Builder</span>
-                </a>
+        <p
+          class="line-clamp-2 min-w-0 max-w-3xl text-xs leading-relaxed text-slate-500 sm:text-sm sm:leading-6"
+        >
+          @if (ev.description) {
+            {{ ev.description }}
+          } @else {
+            Join us for this exciting event. Explore event details,
+            registration information, and everything participants need to know.
+          }
+        </p>
+      </div>
 
-                <a
-                  [routerLink]="['/events', ev.id, 'tickets']"
-                  class="event-action-btn inline-flex min-h-10 min-w-0 items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm active:scale-[0.97] sm:text-sm"
-                >
-                  <mat-icon class="shrink-0 !text-base"
-                    >confirmation_number</mat-icon
-                  >
-                  <span>Tickets</span>
-                </a>
+      <!-- Event Footer -->
+      <div
+        class="event-card__footer flex min-w-0 flex-col gap-2.5 text-xs text-slate-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 sm:text-sm"
+      >
+        <span
+          class="event-slug inline-flex min-w-0 max-w-full items-start gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5"
+        >
+          <mat-icon class="shrink-0 !text-base text-slate-400">
+            link
+          </mat-icon>
 
-                <a
-                  [routerLink]="['/events', ev.id, 'manage']"
-                  class="event-action-btn event-action-btn--primary col-span-2 inline-flex min-h-10 min-w-0 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:scale-[0.97] sm:col-span-1 sm:text-sm"
-                >
-                  <span>Manage</span>
-                  <mat-icon class="shrink-0 !text-base">arrow_forward</mat-icon>
-                </a>
-              </div>
-            </article>
+          <span class="min-w-0 break-all font-medium text-slate-600">
+            /event/{{ ev.slug }}
+          </span>
+        </span>
+
+        <span
+          class="event-seats inline-flex min-w-0 items-center gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5"
+        >
+          <mat-icon class="shrink-0 !text-base text-violet-500">
+            groups
+          </mat-icon>
+
+          <span class="break-words font-medium text-slate-600">
+            {{ ev.confirmedRegistrations }} /
+            {{ ev.maxRegistrations }} seats
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Actions -->
+  <div
+    class="event-card__actions grid w-full min-w-0 grid-cols-2 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-3 sm:gap-2.5 sm:pt-5 md:gap-3 lg:w-auto lg:min-w-[260px] lg:max-w-[340px] lg:shrink-0 lg:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0 xl:min-w-[340px] xl:max-w-[390px] xl:grid-cols-3 xl:pl-6"
+  >
+    <!-- Details -->
+    <a
+      [routerLink]="['/events', ev.id, 'edit']"
+      class="event-action-btn group/btn inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 hover:shadow-md active:scale-95 motion-reduce:transform-none sm:gap-2 sm:text-sm"
+    >
+      <mat-icon
+        class="shrink-0 !text-[17px] transition-transform duration-200 group-hover/btn:scale-110"
+      >
+        edit
+      </mat-icon>
+      <span>Details</span>
+    </a>
+
+    <!-- Page Builder -->
+    <a
+      [routerLink]="['/events', ev.id, 'page-builder']"
+      class="event-action-btn group/btn inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 hover:shadow-md active:scale-95 motion-reduce:transform-none sm:gap-2 sm:text-sm"
+    >
+      <mat-icon
+        class="shrink-0 !text-[17px] transition-transform duration-200 group-hover/btn:scale-110"
+      >
+        web
+      </mat-icon>
+      <span class="truncate">Page Builder</span>
+    </a>
+
+    <!-- Form Builder -->
+    <a
+      [routerLink]="['/events', ev.id, 'form-builder']"
+      class="event-action-btn group/btn inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 hover:shadow-md active:scale-95 motion-reduce:transform-none sm:gap-2 sm:text-sm"
+    >
+      <mat-icon
+        class="shrink-0 !text-[17px] transition-transform duration-200 group-hover/btn:scale-110"
+      >
+        dynamic_form
+      </mat-icon>
+      <span class="truncate">Form Builder</span>
+    </a>
+
+    <!-- Tickets -->
+    <a
+      [routerLink]="['/events', ev.id, 'tickets']"
+      class="event-action-btn group/btn inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-600 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 hover:shadow-md active:scale-95 motion-reduce:transform-none sm:gap-2 sm:text-sm"
+    >
+      <mat-icon
+        class="shrink-0 !text-[17px] transition-transform duration-200 group-hover/btn:scale-110"
+      >
+        confirmation_number
+      </mat-icon>
+      <span>Tickets</span>
+    </a>
+
+    <!-- Manage -->
+    <a
+      [routerLink]="['/events', ev.id, 'manage']"
+      class="event-action-btn event-action-btn--primary group/manage col-span-2 inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-3 py-2.5 text-xs font-bold text-white shadow-md shadow-violet-200/60 transition-all duration-300 hover:-translate-y-0.5 hover:from-violet-700 hover:to-indigo-700 hover:shadow-lg hover:shadow-violet-300/50 active:scale-[0.97] motion-reduce:transform-none sm:col-span-1 sm:text-sm lg:col-span-2 xl:col-span-1"
+    >
+      <span>Manage</span>
+
+      <mat-icon
+        class="shrink-0 !text-[17px] transition-transform duration-300 group-hover/manage:translate-x-1"
+      >
+        arrow_forward
+      </mat-icon>
+    </a>
+  </div>
+</article>
+
           }
         </div>
       }

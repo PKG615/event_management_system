@@ -15,59 +15,71 @@ template: `
 
 @if (loading()) {
   <!-- Loading State -->
-  <div class="min-h-screen w-full overflow-x-clip bg-slate-50 px-3 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10">
+  
+<div
+  class="min-h-screen w-full min-w-0 overflow-x-clip bg-[#FFF7ED] px-3 py-5 sm:px-6 sm:py-8 lg:px-10 lg:py-10"
+>
+  <div
+    class="mx-auto w-full max-w-6xl animate-pulse space-y-5 sm:space-y-7 lg:space-y-8"
+  >
 
-    <div class="mx-auto w-full max-w-6xl animate-pulse space-y-5 sm:space-y-7 lg:space-y-8">
+    <!-- LOADING HEADER -->
+    <div class="flex min-w-0 items-center justify-between gap-3 sm:gap-4">
+      <div class="min-w-0 flex-1 space-y-3">
+        <div class="h-3 w-24 max-w-full rounded-full bg-orange-200 sm:w-28"></div>
 
-      <!-- Loading Header -->
-      <div class="flex min-w-0 items-center justify-between gap-3 sm:gap-4">
+        <div class="h-7 w-2/3 max-w-md rounded-lg bg-orange-200 sm:h-8"></div>
 
-        <div class="min-w-0 flex-1 space-y-3">
-          <div class="h-3 w-24 max-w-full rounded-full bg-slate-200 sm:w-28"></div>
-
-          <div class="h-7 w-2/3 max-w-md rounded-lg bg-slate-200 sm:h-8"></div>
-
-          <div class="h-3 w-full max-w-sm rounded-full bg-slate-100"></div>
-        </div>
-
-        <div class="hidden h-10 w-28 shrink-0 rounded-xl bg-slate-200 sm:block"></div>
-
+        <div class="h-3 w-full max-w-sm rounded-full bg-orange-100"></div>
       </div>
 
-      <!-- Hero Skeleton -->
-      <div class="relative min-h-[280px] overflow-hidden rounded-2xl bg-slate-200 sm:min-h-[360px] sm:rounded-3xl lg:min-h-[440px]">
-
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200 opacity-70"></div>
-
-        <div class="relative z-10 flex min-h-[280px] flex-col justify-end space-y-3.5 p-4 sm:min-h-[360px] sm:space-y-4 sm:p-8 md:p-10 lg:min-h-[440px] lg:p-14">
-
-          <div class="h-3 w-24 rounded-full bg-white/60 sm:w-28"></div>
-
-          <div class="h-8 w-11/12 max-w-xl rounded-lg bg-white/70 sm:h-10 lg:h-12"></div>
-
-          <div class="h-3.5 w-full max-w-md rounded-full bg-white/50 sm:h-4"></div>
-
-          <div class="h-3.5 w-2/3 max-w-sm rounded-full bg-white/50 sm:h-4"></div>
-
-          <div class="mt-2 h-11 w-32 max-w-full rounded-xl bg-white/70 sm:w-36"></div>
-
-        </div>
-      </div>
-
-      <!-- Content Skeleton -->
-      <div class="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-
-        <div class="h-40 rounded-2xl border border-slate-200 bg-white sm:h-48 md:h-52"></div>
-
-        <div class="h-40 rounded-2xl border border-slate-200 bg-white sm:h-48 md:h-52"></div>
-
-      </div>
-
-      <!-- Bottom Skeleton -->
-      <div class="h-32 rounded-2xl border border-slate-200 bg-white sm:h-36"></div>
-
+      <div class="hidden h-10 w-28 shrink-0 rounded-xl bg-orange-200 sm:block"></div>
     </div>
+
+    <!-- HERO SKELETON -->
+    <div
+      class="relative min-h-[280px] overflow-hidden rounded-2xl border border-orange-200 bg-orange-100 shadow-sm sm:min-h-[360px] sm:rounded-3xl lg:min-h-[440px]"
+    >
+      <!-- Decorative gradient -->
+      <div
+        class="absolute inset-0 bg-gradient-to-br from-orange-100 via-white to-rose-100 opacity-80"
+      ></div>
+
+      <!-- Hero content -->
+      <div
+        class="relative z-10 flex min-h-[280px] flex-col justify-end space-y-3.5 p-4 sm:min-h-[360px] sm:space-y-4 sm:p-8 md:p-10 lg:min-h-[440px] lg:p-14"
+      >
+        <div class="h-3 w-24 rounded-full bg-orange-300/70 sm:w-28"></div>
+
+        <div class="h-8 w-11/12 max-w-xl rounded-lg bg-orange-300/60 sm:h-10 lg:h-12"></div>
+
+        <div class="h-3.5 w-full max-w-md rounded-full bg-orange-200 sm:h-4"></div>
+
+        <div class="h-3.5 w-2/3 max-w-sm rounded-full bg-orange-200 sm:h-4"></div>
+
+        <div class="mt-2 h-11 w-32 max-w-full rounded-xl bg-orange-300/70 sm:w-36"></div>
+      </div>
+    </div>
+
+    <!-- CONTENT SKELETON -->
+    <div class="grid min-w-0 grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+      <div
+        class="h-40 rounded-2xl border border-orange-200 bg-white shadow-sm sm:h-48 md:h-52"
+      ></div>
+
+      <div
+        class="h-40 rounded-2xl border border-orange-200 bg-white shadow-sm sm:h-48 md:h-52"
+      ></div>
+    </div>
+
+    <!-- BOTTOM SKELETON -->
+    <div
+      class="h-32 rounded-2xl border border-orange-200 bg-white shadow-sm sm:h-36"
+    ></div>
+
   </div>
+</div>
+
 
 } @else if (errorMessage()) {
 
