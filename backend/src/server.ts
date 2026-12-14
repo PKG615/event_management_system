@@ -50,9 +50,12 @@ if (config.storage === "cloudinary") {
       `WARNING: Cloudinary check failed (${check.reason}). Uploads will fail until CLOUDINARY_CLOUD_NAME / CLOUDINARY_API_KEY / CLOUDINARY_API_SECRET in backend/.env are correct.`,
     );
 }
+const PORT = Number(process.env.PORT) || config.port;
+
 const server = createApp({ config, sendMail, storage }).listen(
-  config.port,
-  () => console.log(`API on http://localhost:${config.port}`),
+  PORT,
+  "0.0.0.0",
+  () => console.log(`API running on port ${PORT}`),
 );
 
 /**
